@@ -1,6 +1,9 @@
 // Phone screenshots of the app as a teacher / an administrator sees it, against the fake demo API (made-up data only).
 // Adapted from HafizTutorialVideo/learners/capture/shoot.mjs (the student and parent screens).
 // node shoot.mjs <jobs.json> <outDir> [only-names,comma]
+// Env: LANG_SCREENS = ar | en | tr (the app's language, default ar); UI = the app's address;
+// CLOCK = an ISO instant to fix the page's Date to (the student / parent world lives on 2026-11-09 18:30 Istanbul,
+// see learners/), TZONE = the time zone shown (default Europe/Istanbul). A job may set its own `clock`.
 // A job: {name, role, path, w,h,dpr, wait, steps:[...], full, scroller, marks:{key:{text|sel, closest?, up?, nth?}}, ios, installable, ...}
 // Writes <name>.png and <name>.json ({w, h, dpr, marks: {key: [x, y, w, h]}} in CSS px of the picture).
 import puppeteer from 'puppeteer-core';
@@ -11,6 +14,9 @@ const [jobsFile, outDir, only] = process.argv.slice(2);
 const jobs = JSON.parse(fs.readFileSync(jobsFile, 'utf8')).filter((j) => !only || only.split(',').includes(j.name));
 fs.mkdirSync(outDir, {recursive: true});
 const BASE = process.env.UI || 'http://localhost:3059';
+const LANG = process.env.LANG_SCREENS || 'ar';
+const CLOCK = process.env.CLOCK || null;
+const TZONE = process.env.TZONE || 'Europe/Istanbul';
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const fakeToken = (role, id) => `${b64({alg: 'none', typ: 'JWT'})}.${b64({role, sub: id})}.demo`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -20,7 +26,7 @@ const UA_IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebK
 const browser = await puppeteer.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
-  args: ['--lang=ar', '--font-render-hinting=none', '--disable-features=Translate', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required'],
+  args: [`--lang=${LANG}`, '--font-render-hinting=none', '--disable-features=Translate', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required'],
 });
 
 /** find an element in the page: {text, sel, closest, up, nth, within} → its rect in viewport CSS px */
@@ -39,6 +45,8 @@ const findRect = (page, q) =>
       const r = e.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     });
+    // within: only inside this container (a sheet over a page that has the same words)
+    if (q.within) els = els.filter((e) => e.closest(q.within));
     let el = els[q.nth ?? 0];
     if (!el) return null;
     if (q.closest) el = el.closest(q.closest) || el;
@@ -63,16 +71,33 @@ for (const job of jobs) {
   await page.setViewport({width: W, height: H, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, isLandscape: W > H});
   await page.setUserAgent(job.ios ? UA_IOS : UA_ANDROID);
   await page.emulateMediaFeatures([{name: 'prefers-color-scheme', value: job.theme === 'dark' ? 'dark' : 'light'}, {name: 'prefers-reduced-motion', value: 'no-preference'}]);
+  if (job.clock || CLOCK) {
+    await page.emulateTimezone(TZONE);
+    // the demo world's "now": Date moves by a fixed offset (timers and animations keep the real time)
+    await page.evaluateOnNewDocument((target) => {
+      const Real = Date, offset = target - Real.now();
+      function FakeDate(...a) {
+        if (!new.target) return new Real(Real.now() + offset).toString();
+        return a.length ? new Real(...a) : new Real(Real.now() + offset);
+      }
+      FakeDate.prototype = Real.prototype;
+      FakeDate.now = () => Real.now() + offset;
+      FakeDate.parse = Real.parse;
+      FakeDate.UTC = Real.UTC;
+      globalThis.Date = FakeDate;
+    }, Date.parse(job.clock || CLOCK));
+  }
   if (job.orientation) await page.emulateMediaFeatures([{name: 'orientation', value: job.orientation}]).catch(() => {});
   const role = job.role || 'Admin';
-  const uid = {Admin: 'adm-abdullah', Owner: 'adm-abdullah', Teacher: 'tch-mohammad'}[role] || 'adm-abdullah';
+  const uid = {Admin: 'adm-abdullah', Owner: 'adm-abdullah', Teacher: 'tch-mohammad', Student: 'stu-yusuf', Parent: 'par-ahmad'}[role] || 'adm-abdullah';
   const seed = {
     'hafiz-identity': JSON.stringify({userId: uid, role}),
     'hafiz-token': fakeToken(role, uid),
-    'hafiz-language-new': 'ar',
+    'hafiz-language-new': LANG,
     'hafiz-theme': job.theme || 'light',
     'hafiz-install-prompt': job.installPrompt ? null : JSON.stringify({dismissals: 1, lastDismissedAt: Date.now()}),
     [`Hafiz-channels-prompt-last-shown:${uid}`]: String(Date.now()),
+    [`hafiz-student-design:${uid}`]: JSON.stringify({design: job.design || 'classic', color: job.color || 'green'}),
     ...(job.storage || {}),
   };
   if (job.guest) {
@@ -129,8 +154,8 @@ for (const job of jobs) {
           await page.mouse.up();
         }
       }
-      if (st.hold) {
-        // a finger held on an element (a long press with touch events, as on a phone)
+      if (st.hold && !st.press) {
+        // a finger held on an element (a long press with touch events, as on a phone); with `press`, `hold` is its length
         const r = await findRect(page, {sel: st.hold, nth: st.nth});
         if (!r) console.log(`  [${job.name}] hold target not found: ${st.hold}`);
         else {
@@ -169,6 +194,7 @@ for (const job of jobs) {
   await sleep(job.settle ?? 500);
   const marks = {};
   for (const [k, q] of Object.entries(job.marks || {})) {
+    if (q === null) { marks[k] = null; continue; }
     marks[k] = await findRect(page, q);
     if (!marks[k]) console.log(`  [${job.name}] mark not found: ${k}`);
   }

@@ -1,0 +1,109 @@
+[
+ {
+  "name": "student-home",
+  "role": "Student",
+  "path": "/student-ui",
+  "w": 390,
+  "h": 844,
+  "full": true,
+  "dpr": 2.5,
+  "wait": 2500
+ },
+ {
+  "name": "student-mistakes",
+  "role": "Student",
+  "path": "/quran?log_id=log-1108",
+  "w": 390,
+  "h": 844,
+  "dpr": 3,
+  "wait": 6500
+ },
+ {
+  "name": "student-goals",
+  "role": "Student",
+  "path": "/student-ui/statistics",
+  "w": 390,
+  "h": 844,
+  "full": true,
+  "dpr": 2,
+  "maxH": 3200,
+  "wait": 2500,
+  "steps": [
+   {
+    "clickText": "Hedefler",
+    "after": 2000
+   }
+  ]
+ },
+ {
+  "name": "student-certificate",
+  "role": "Student",
+  "path": "/student-ui/statistics",
+  "w": 390,
+  "h": 844,
+  "dpr": 3,
+  "wait": 2500,
+  "steps": [
+   {
+    "clickText": "Dönem özeti",
+    "after": 2500
+   },
+   {
+    "clickText": "Karne",
+    "closest": "button",
+    "after": 5000
+   }
+  ]
+ },
+ {
+  "name": "parent-child",
+  "role": "Parent",
+  "path": "/parent/children/stu-yusuf",
+  "w": 390,
+  "h": 844,
+  "dpr": 3,
+  "wait": 2500
+ },
+ {
+  "name": "reciters",
+  "role": "Student",
+  "path": "/quran?log_id=log-1108",
+  "w": 390,
+  "h": 844,
+  "dpr": 3,
+  "wait": 6000,
+  "steps": [
+   {
+    "tapXY": [
+     195,
+     470
+    ],
+    "after": 1200
+   },
+   {
+    "click": "[aria-label=\"Dinle\"]",
+    "after": 1800
+   }
+  ]
+ },
+ {
+  "name": "ayah-share",
+  "role": "Student",
+  "path": "/quran?surah=1&ayah=1",
+  "w": 390,
+  "h": 844,
+  "dpr": 3,
+  "wait": 6000,
+  "steps": [
+   {
+    "press": "[data-location=\"1:2:2\"]",
+    "hold": 900,
+    "after": 1500
+   },
+   {
+    "clickText": "Ayeti paylaş",
+    "after": 4500
+   }
+  ]
+ }
+]

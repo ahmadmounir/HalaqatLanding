@@ -1,0 +1,30 @@
+[
+ {
+  "name": "dashboard",
+  "role": "Admin",
+  "path": "/",
+  "w": 1220,
+  "h": 760,
+  "dpr": 2,
+  "wait": 3500
+ },
+ {
+  "name": "dashboard-form",
+  "role": "Admin",
+  "path": "/students",
+  "w": 1220,
+  "h": 760,
+  "dpr": 2,
+  "wait": 3000,
+  "steps": [
+   {
+    "click": "[data-murshid=\"students-add\"]",
+    "after": 1500
+   },
+   {
+    "eval": "document.querySelector('[role=dialog] input')?.focus()",
+    "after": 600
+   }
+  ]
+ }
+]

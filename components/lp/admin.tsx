@@ -3,13 +3,15 @@
 import { useLanguage } from "@/lib/i18n";
 import { Lock, Sheet, Trophy } from "@/components/lp/icons";
 import { Kicker } from "@/components/lp/kicker";
+import { screen } from "@/lib/screens";
 
 const FACT_ICONS = [Trophy, Sheet, Lock];
 
 /** The staff dashboard (two real screens crossfading), the seasons, three facts. */
 export function Admin() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const a = t.lp.admin;
+  const [home, form] = [screen("dashboard", language), screen("dashboard-form", language)];
 
   return (
     <section className="admin" id="admin" aria-labelledby="admin-title">
@@ -21,8 +23,8 @@ export function Admin() {
         <p className="admin-lead" data-rise style={{ ["--d" as string]: "80ms" }}>{a.lead}</p>
       </div>
       <figure className="admin-photo" data-rise style={{ ["--d" as string]: "120ms" }}>
-        <img className="is-on" src="/lp/dashboard.webp" width={1220} height={760} alt={a.alt1} loading="lazy" />
-        <img src="/lp/dashboard-form.webp" width={1220} height={760} alt={a.alt2} loading="lazy" />
+        <img className="is-on" src={home.src} width={home.w} height={home.h} alt={a.alt1} loading="lazy" />
+        <img src={form.src} width={form.w} height={form.h} alt={a.alt2} loading="lazy" />
       </figure>
       <div className="admin-side" data-rise style={{ ["--d" as string]: "200ms" }}>
         <div className="season" data-ui>

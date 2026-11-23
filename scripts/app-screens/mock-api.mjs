@@ -1,13 +1,28 @@
 // Fake Hafiz API for the landing page's staff screens (teachers and administrators): made-up demo data only,
-// read-only, on its own port. Never talks to the real backend or database. Usage: node mock-api.mjs [port]
+// read-only, on its own port. Never talks to the real backend or database. Usage: node mock-api.mjs [port] [ar|en|tr]
 // The made-up world is the tutorial films' one: مدرسة النور, the teacher أ. محمد سالم, the student يوسف أحمد…
+// In English / Turkish the same world reads naturally in that language (names.mjs): Al-Noor School / Nur Kur'an Kursu,
+// Ustadh Muhammad Salim / Muhammed Salim Hoca, Yusuf Ahmed…; same numbers, dates, surahs and marked words.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import os from 'node:os';
+import {NAMES, teacherTitle} from './names.mjs';
 
 const PORT = Number(process.argv[2] || 5397);
+const LANG = process.argv[3] || process.env.LANG_SCREENS || 'ar';
+/** A text of the Arabic world in the capture's language (names.mjs); Arabic stays as written. */
+const T = (ar, key = ar) => {
+  if (LANG === 'ar') return ar;
+  const v = NAMES[LANG]?.[key];
+  if (v === undefined) console.warn(`no ${LANG} text for ${key}`);
+  return v ?? ar;
+};
+/** Made-up phone numbers: +90 500 000 xxxx (ar / tr), +44 7700 900 xxx in English (Ofcom's range for drama). */
+const PHONE = LANG === 'en' ? '+44770090' : '+90500000';
+const COUNTRY = LANG === 'en' ? 'GB' : 'TR';
+const SLUG = LANG === 'tr' ? 'nur' : 'al-noor';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HAFIZ = process.env.HAFIZ_ROOT || 'D:/Ahmad/Work/Hafiz';
 const PAGES = `${HAFIZ}/HalaqatUI/public/mushaf/pages`;
@@ -46,63 +61,63 @@ const resx = (lang) => {
 const RES = {ar: resx('ar'), en: resx('en'), tr: resx('tr')};
 
 /* ------------------------------------------------------------------ people */
-const TENANT = 'مدرسة النور';
-const SEASON = 'الفصل الأول 2026';
+const TENANT = T('مدرسة النور');
+const SEASON = T('الفصل الأول 2026');
 let ROLE = 'Admin';
 const settings = {enableSmartMushaf: true, allowTeachersManageStudents: true, allowStudentsViewGroupMembers: true, enableStudentSubscriptions: false};
 const PROFILES = {
-  Admin: {userId: 'adm-abdullah', role: 'Admin', firstName: 'عبد الله', lastName: 'حسن', email: 'admin@example.com', emailVerified: true,
-    phone: '+905000000010', gender: 'Male', hasTelegram: true, notificationChannels: ['telegram', 'webpush'], advisorId: null,
-    tenantId: 'demo', tenantName: TENANT, tenantCountryCode: 'TR', tenantSettings: settings},
-  Teacher: {userId: 'tch-mohammad', role: 'Teacher', firstName: 'محمد', lastName: 'سالم', email: 'mohammad.salem@example.com', emailVerified: true,
-    phone: '+905000000003', gender: 'Male', hasTelegram: true, notificationChannels: ['telegram', 'webpush'], advisorId: null,
-    tenantId: 'demo', tenantName: TENANT, tenantCountryCode: 'TR', tenantSettings: settings},
+  Admin: {userId: 'adm-abdullah', role: 'Admin', firstName: T('عبد الله'), lastName: T('حسن'), email: 'admin@example.com', emailVerified: true,
+    phone: `${PHONE}0010`, gender: 'Male', hasTelegram: true, notificationChannels: ['telegram', 'webpush'], advisorId: null,
+    tenantId: 'demo', tenantName: TENANT, tenantCountryCode: COUNTRY, tenantSettings: settings},
+  Teacher: {userId: 'tch-mohammad', role: 'Teacher', firstName: T('محمد'), lastName: T('سالم'), email: 'mohammad.salem@example.com', emailVerified: true,
+    phone: `${PHONE}0003`, gender: 'Male', hasTelegram: true, notificationChannels: ['telegram', 'webpush'], advisorId: null,
+    tenantId: 'demo', tenantName: TENANT, tenantCountryCode: COUNTRY, tenantSettings: settings},
 };
 
 const TEACHERS = [
-  ['tch-mohammad', 'محمد', 'سالم', 'Male'], ['tch-fatima', 'فاطمة', 'علي', 'Female'], ['tch-khaled', 'خالد', 'العمر', 'Male'],
-  ['tch-aisha', 'عائشة', 'حسن', 'Female'], ['tch-abdulrahman', 'عبد الرحمن', 'يوسف', 'Male'], ['tch-sumayya', 'سمية', 'خالد', 'Female'],
+  ['tch-mohammad', T('محمد'), T('سالم'), 'Male'], ['tch-fatima', T('فاطمة'), T('علي'), 'Female'], ['tch-khaled', T('خالد'), T('العمر'), 'Male'],
+  ['tch-aisha', T('عائشة'), T('حسن'), 'Female'], ['tch-abdulrahman', T('عبد الرحمن'), T('يوسف'), 'Male'], ['tch-sumayya', T('سمية'), T('خالد'), 'Female'],
 ];
 const tName = (id) => {
   const t = TEACHERS.find((x) => x[0] === id);
-  return t ? `أ. ${t[1]} ${t[2]}` : null;
+  return t ? teacherTitle[LANG](t[1], t[2], t[3]) : null;
 };
 
 // Halaqat: [id, name, color, teacher, days, label, type]
 const GROUPS_RAW = [
-  ['grp-fajr', 'حلقة الفجر', '#0f766e', 'tch-mohammad', ['Sunday', 'Tuesday', 'Thursday'], 'lbl-boys', 'memorization'],
-  ['grp-noor', 'حلقة النور', '#b45309', 'tch-fatima', ['Saturday', 'Monday', 'Wednesday'], 'lbl-girls', 'memorization'],
-  ['grp-itqan', 'حلقة الإتقان', '#1d4ed8', 'tch-khaled', ['Sunday', 'Tuesday', 'Thursday'], 'lbl-boys', 'memorization'],
-  ['grp-tibyan', 'حلقة التبيان', '#7c3aed', 'tch-aisha', ['Saturday', 'Monday', 'Wednesday'], 'lbl-girls', 'memorization'],
-  ['grp-huda', 'حلقة الهدى', '#be123c', 'tch-abdulrahman', ['Saturday', 'Monday', 'Wednesday'], 'lbl-boys', 'memorization'],
-  ['grp-bayan', 'حلقة البيان', '#0369a1', 'tch-sumayya', ['Sunday', 'Tuesday', 'Thursday'], 'lbl-girls', 'tilawa'],
+  ['grp-fajr', T('حلقة الفجر'), '#0f766e', 'tch-mohammad', ['Sunday', 'Tuesday', 'Thursday'], 'lbl-boys', 'memorization'],
+  ['grp-noor', T('حلقة النور'), '#b45309', 'tch-fatima', ['Saturday', 'Monday', 'Wednesday'], 'lbl-girls', 'memorization'],
+  ['grp-itqan', T('حلقة الإتقان'), '#1d4ed8', 'tch-khaled', ['Sunday', 'Tuesday', 'Thursday'], 'lbl-boys', 'memorization'],
+  ['grp-tibyan', T('حلقة التبيان'), '#7c3aed', 'tch-aisha', ['Saturday', 'Monday', 'Wednesday'], 'lbl-girls', 'memorization'],
+  ['grp-huda', T('حلقة الهدى'), '#be123c', 'tch-abdulrahman', ['Saturday', 'Monday', 'Wednesday'], 'lbl-boys', 'memorization'],
+  ['grp-bayan', T('حلقة البيان'), '#0369a1', 'tch-sumayya', ['Sunday', 'Tuesday', 'Thursday'], 'lbl-girls', 'tilawa'],
 ];
 const LABELS = [
-  {id: 'lbl-boys', name: 'قسم البنين', createdAt: '2026-08-20T10:00:00Z'},
-  {id: 'lbl-girls', name: 'قسم البنات', createdAt: '2026-08-20T10:00:00Z'},
+  {id: 'lbl-boys', name: T('قسم البنين'), createdAt: '2026-08-20T10:00:00Z'},
+  {id: 'lbl-girls', name: T('قسم البنات'), createdAt: '2026-08-20T10:00:00Z'},
 ];
 const labelName = (id) => LABELS.find((l) => l.id === id)?.name ?? null;
 
 // Students: [id, first, last, gender, group, avg score, pages, absences, completed today?]
 const STUDENTS_RAW = [
-  ['stu-yusuf', 'يوسف', 'أحمد', 'Male', 'grp-fajr', 96.4, 34, 1, false],
-  ['stu-omar', 'عمر', 'خالد', 'Male', 'grp-fajr', 98.2, 41, 0, true],
-  ['stu-salman', 'سلمان', 'علي', 'Male', 'grp-fajr', 94.8, 27, 2, true],
-  ['stu-zaid', 'زيد', 'محمود', 'Male', 'grp-fajr', 93.1, 22, 1, false],
-  ['stu-anas', 'أنس', 'سعيد', 'Male', 'grp-fajr', 97.0, 36, 0, true],
-  ['stu-hamza', 'حمزة', 'يوسف', 'Male', 'grp-fajr', 95.5, 30, 1, true],
-  ['stu-bilal', 'بلال', 'عمر', 'Male', 'grp-fajr', 89.6, 15, 4, false],
-  ['stu-ibrahim', 'إبراهيم', 'سامر', 'Male', 'grp-fajr', 91.9, 19, 2, true],
-  ['stu-maryam', 'مريم', 'أحمد', 'Female', 'grp-noor', 98.1, 21, 0, true],
-  ['stu-sara', 'سارة', 'محمود', 'Female', 'grp-noor', 97.6, 29, 0, true],
-  ['stu-layan', 'ليان', 'عمر', 'Female', 'grp-noor', 96.9, 24, 1, true],
-  ['stu-huda', 'هدى', 'سليم', 'Female', 'grp-tibyan', 95.2, 18, 1, true],
-  ['stu-ruqayya', 'رقية', 'حسن', 'Female', 'grp-tibyan', 97.3, 33, 0, true],
-  ['stu-abdullah', 'عبد الله', 'ماهر', 'Male', 'grp-itqan', 97.8, 52, 0, true],
-  ['stu-khalid', 'خالد', 'وليد', 'Male', 'grp-itqan', 94.1, 38, 1, true],
-  ['stu-mustafa', 'مصطفى', 'رامي', 'Male', 'grp-huda', 92.4, 20, 3, false],
-  ['stu-ahmad', 'أحمد', 'ياسر', 'Male', 'grp-huda', 88.7, 12, 5, false],
-  ['stu-jana', 'جنى', 'فادي', 'Female', 'grp-bayan', 96.0, 26, 1, true],
+  ['stu-yusuf', T('يوسف'), T('أحمد'), 'Male', 'grp-fajr', 96.4, 34, 1, false],
+  ['stu-omar', T('عمر'), T('خالد'), 'Male', 'grp-fajr', 98.2, 41, 0, true],
+  ['stu-salman', T('سلمان'), T('علي'), 'Male', 'grp-fajr', 94.8, 27, 2, true],
+  ['stu-zaid', T('زيد'), T('محمود'), 'Male', 'grp-fajr', 93.1, 22, 1, false],
+  ['stu-anas', T('أنس'), T('سعيد'), 'Male', 'grp-fajr', 97.0, 36, 0, true],
+  ['stu-hamza', T('حمزة'), T('يوسف'), 'Male', 'grp-fajr', 95.5, 30, 1, true],
+  ['stu-bilal', T('بلال'), T('عمر'), 'Male', 'grp-fajr', 89.6, 15, 4, false],
+  ['stu-ibrahim', T('إبراهيم'), T('سامر'), 'Male', 'grp-fajr', 91.9, 19, 2, true],
+  ['stu-maryam', T('مريم'), T('أحمد'), 'Female', 'grp-noor', 98.1, 21, 0, true],
+  ['stu-sara', T('سارة'), T('محمود'), 'Female', 'grp-noor', 97.6, 29, 0, true],
+  ['stu-layan', T('ليان'), T('عمر'), 'Female', 'grp-noor', 96.9, 24, 1, true],
+  ['stu-huda', T('هدى'), T('سليم'), 'Female', 'grp-tibyan', 95.2, 18, 1, true],
+  ['stu-ruqayya', T('رقية'), T('حسن'), 'Female', 'grp-tibyan', 97.3, 33, 0, true],
+  ['stu-abdullah', T('عبد الله'), T('ماهر'), 'Male', 'grp-itqan', 97.8, 52, 0, true],
+  ['stu-khalid', T('خالد'), T('وليد'), 'Male', 'grp-itqan', 94.1, 38, 1, true],
+  ['stu-mustafa', T('مصطفى'), T('رامي'), 'Male', 'grp-huda', 92.4, 20, 3, false],
+  ['stu-ahmad', T('أحمد'), T('ياسر'), 'Male', 'grp-huda', 88.7, 12, 5, false],
+  ['stu-jana', T('جنى'), T('فادي'), 'Female', 'grp-bayan', 96.0, 26, 1, true],
 ];
 const groupOf = (id) => GROUPS_RAW.find((g) => g[0] === id);
 const STUDENTS = STUDENTS_RAW.map(([id, first, last, gender, grp, score, pages, abs, done]) => ({id, first, last, gender, grp, score, pages, abs, done, name: `${first} ${last}`}));
@@ -111,9 +126,9 @@ const byScore = [...STUDENTS].sort((a, b) => b.score - a.score);
 /* ------------------------------------------------------------------ seasons */
 const SEASONS = [
   {id: 's-2026a', name: SEASON, startDate: '2026-09-01', endDate: '2027-01-31', isCurrent: true, createdAt: '2026-08-20T10:00:00Z', status: 'running', isOpenForRecords: true, isFrozen: false},
-  {id: 's-2026b', name: 'الفصل الثاني 2027', startDate: '2027-02-14', endDate: '2027-06-30', isCurrent: false, createdAt: '2026-10-02T10:00:00Z', status: 'upcoming', isOpenForRecords: false, isFrozen: false},
-  {id: 's-2025b', name: 'الفصل الثاني 2026', startDate: '2026-02-15', endDate: '2026-06-30', isCurrent: false, createdAt: '2026-01-25T10:00:00Z', status: 'closed', isOpenForRecords: false, isFrozen: true},
-  {id: 's-2025a', name: 'الفصل الأول 2025', startDate: '2025-09-01', endDate: '2026-01-31', isCurrent: false, createdAt: '2025-08-15T10:00:00Z', status: 'closed', isOpenForRecords: false, isFrozen: true},
+  {id: 's-2026b', name: T('الفصل الثاني 2027'), startDate: '2027-02-14', endDate: '2027-06-30', isCurrent: false, createdAt: '2026-10-02T10:00:00Z', status: 'upcoming', isOpenForRecords: false, isFrozen: false},
+  {id: 's-2025b', name: T('الفصل الثاني 2026'), startDate: '2026-02-15', endDate: '2026-06-30', isCurrent: false, createdAt: '2026-01-25T10:00:00Z', status: 'closed', isOpenForRecords: false, isFrozen: true},
+  {id: 's-2025a', name: T('الفصل الأول 2025'), startDate: '2025-09-01', endDate: '2026-01-31', isCurrent: false, createdAt: '2025-08-15T10:00:00Z', status: 'closed', isOpenForRecords: false, isFrozen: true},
 ];
 const statSeason = (s) => ({id: s.id, name: s.name, startDate: s.startDate, endDate: s.endDate, isFrozen: !!s.isFrozen, dataQuality: 'Exact', frozenAt: s.isFrozen ? s.endDate + 'T23:00:00Z' : null});
 
@@ -175,10 +190,10 @@ const ADMIN_DASH = {
 
 const fajr = STUDENTS.filter((s) => s.grp === 'grp-fajr');
 const TEACHER_DASH = {
-  teacherProfile: {name: 'أ. محمد سالم', groupsCount: 1, studentsCount: fajr.length, totalPages: '412'},
+  teacherProfile: {name: tName('tch-mohammad'), groupsCount: 1, studentsCount: fajr.length, totalPages: '412'},
   achievement: {logsCompleted: 214, myStudents: fajr.map((s) => ({id: s.id, name: s.name, score: Math.round(s.score * (30 - s.abs)), avgScore: s.score.toFixed(1), absenceCount: s.abs, hasNextRecitLog: !s.done}))},
   adminGroupStudentsLeaderboard: [...fajr].sort((a, b) => b.score - a.score).map(lbStudent),
-  myGroupsStats: [{name: 'حلقة الفجر', avgScore: 96.1, absenceCount: 11, students: fajr.map((s) => ({id: s.id, name: s.name, completed: s.done}))}],
+  myGroupsStats: [{name: T('حلقة الفجر'), avgScore: 96.1, absenceCount: 11, students: fajr.map((s) => ({id: s.id, name: s.name, completed: s.done}))}],
   activities: {students: struggling.filter((s) => fajr.some((f) => f.id === s.id))},
 };
 
@@ -195,25 +210,25 @@ const OVERVIEW = {
 
 /* ------------------------------------------------------------------ join link and requests */
 const JOIN_FORM = {
-  slug: 'al-noor', isOpen: true, title: 'التسجيل في مدرسة النور', description: 'املأ النموذج، ونتواصل معك لتحديد الحلقة المناسبة.', updatedAt: '2026-10-28T09:00:00Z',
+  slug: SLUG, isOpen: true, title: T('التسجيل في مدرسة النور'), description: T('املأ النموذج، ونتواصل معك لتحديد الحلقة المناسبة.'), updatedAt: '2026-10-28T09:00:00Z',
   fields: [
-    {id: 'f-age', type: 'number', label: 'العمر', required: true, min: 6, max: 60},
-    {id: 'f-level', type: 'radio', label: 'مقدار الحفظ الحالي', required: true, options: [{id: 'o1', label: 'أقل من جزء'}, {id: 'o2', label: 'من جزء إلى خمسة أجزاء'}, {id: 'o3', label: 'أكثر من خمسة أجزاء'}]},
-    {id: 'f-time', type: 'checkboxes', label: 'الأوقات المناسبة', required: false, options: [{id: 't1', label: 'بعد الفجر'}, {id: 't2', label: 'بعد العصر'}, {id: 't3', label: 'بعد المغرب'}]},
-    {id: 'f-parent', type: 'short_text', label: 'اسم ولي الأمر', required: false},
+    {id: 'f-age', type: 'number', label: T('العمر', 'العمر:age'), required: true, min: 6, max: 60},
+    {id: 'f-level', type: 'radio', label: T('مقدار الحفظ الحالي'), required: true, options: [{id: 'o1', label: T('أقل من جزء')}, {id: 'o2', label: T('من جزء إلى خمسة أجزاء')}, {id: 'o3', label: T('أكثر من خمسة أجزاء')}]},
+    {id: 'f-time', type: 'checkboxes', label: T('الأوقات المناسبة'), required: false, options: [{id: 't1', label: T('بعد الفجر')}, {id: 't2', label: T('بعد العصر')}, {id: 't3', label: T('بعد المغرب')}]},
+    {id: 'f-parent', type: 'short_text', label: T('اسم ولي الأمر'), required: false},
   ],
 };
 const JOIN_REQ = [
-  ['jr-1', 'عبد الرحمن', 'فؤاد', 'Male', 2, 'pending'], ['jr-2', 'نور', 'سامي', 'Female', 5, 'pending'], ['jr-3', 'ياسين', 'مازن', 'Male', 20, 'pending'],
-  ['jr-4', 'تسنيم', 'وائل', 'Female', 27, 'pending'], ['jr-5', 'معاذ', 'عادل', 'Male', 46, 'accepted'], ['jr-6', 'شهد', 'نبيل', 'Female', 70, 'accepted'],
-].map(([id, firstName, lastName, gender, h, status], i) => ({id, status, firstName, lastName, email: `${id}@example.com`, phone: `+90500000010${i}`, gender,
-  submittedAt: hoursAgo(h), reviewedAt: status === 'pending' ? null : hoursAgo(h - 3), groupId: status === 'pending' ? null : 'grp-fajr', groupName: status === 'pending' ? null : 'حلقة الفجر'}));
-const joinDetails = (r) => ({...r, preferredLanguage: 'ar', studentId: null, rejectionReason: null, reviewedByName: null,
+  ['jr-1', T('عبد الرحمن'), T('فؤاد'), 'Male', 2, 'pending'], ['jr-2', T('نور'), T('سامي'), 'Female', 5, 'pending'], ['jr-3', T('ياسين'), T('مازن'), 'Male', 20, 'pending'],
+  ['jr-4', T('تسنيم'), T('وائل'), 'Female', 27, 'pending'], ['jr-5', T('معاذ'), T('عادل'), 'Male', 46, 'accepted'], ['jr-6', T('شهد'), T('نبيل'), 'Female', 70, 'accepted'],
+].map(([id, firstName, lastName, gender, h, status], i) => ({id, status, firstName, lastName, email: `${id}@example.com`, phone: `${PHONE}010${i}`, gender,
+  submittedAt: hoursAgo(h), reviewedAt: status === 'pending' ? null : hoursAgo(h - 3), groupId: status === 'pending' ? null : 'grp-fajr', groupName: status === 'pending' ? null : T('حلقة الفجر')}));
+const joinDetails = (r) => ({...r, preferredLanguage: LANG, studentId: null, rejectionReason: null, reviewedByName: null,
   answers: [
-    {fieldId: 'f-age', label: 'العمر', type: 'number', values: ['12'], display: ['12']},
-    {fieldId: 'f-level', label: 'مقدار الحفظ الحالي', type: 'radio', values: ['o2'], display: ['من جزء إلى خمسة أجزاء']},
-    {fieldId: 'f-time', label: 'الأوقات المناسبة', type: 'checkboxes', values: ['t2', 't3'], display: ['بعد العصر', 'بعد المغرب']},
-    {fieldId: 'f-parent', label: 'اسم ولي الأمر', type: 'short_text', values: ['فؤاد عبد الله'], display: ['فؤاد عبد الله']},
+    {fieldId: 'f-age', label: T('العمر', 'العمر:age'), type: 'number', values: ['12'], display: ['12']},
+    {fieldId: 'f-level', label: T('مقدار الحفظ الحالي'), type: 'radio', values: ['o2'], display: [T('من جزء إلى خمسة أجزاء')]},
+    {fieldId: 'f-time', label: T('الأوقات المناسبة'), type: 'checkboxes', values: ['t2', 't3'], display: [T('بعد العصر'), T('بعد المغرب')]},
+    {fieldId: 'f-parent', label: T('اسم ولي الأمر'), type: 'short_text', values: [T('فؤاد عبد الله')], display: [T('فؤاد عبد الله')]},
   ]});
 
 /* ------------------------------------------------------------------ automatic messages */
@@ -236,15 +251,15 @@ const AUTO = {
   }),
 };
 const LOGROWS = [
-  ['recitation_ready', 'Telegram', 'يوسف أحمد', 'Student', 0.3], ['parent_result', 'WebPush', 'أحمد سعيد', 'Parent', 0.5], ['parent_result', 'Telegram', 'سعيد خالد', 'Parent', 0.6],
-  ['recitation_ready', 'InApp', 'زيد محمود', 'Student', 1.2], ['plan_missing', 'Telegram', 'أ. محمد سالم', 'Teacher', 20], ['recitation_tomorrow', 'Telegram', 'مريم أحمد', 'Student', 21],
-  ['recitation_tomorrow', 'WebPush', 'سارة محمود', 'Student', 21], ['parent_missed', 'Telegram', 'ياسر أحمد', 'Parent', 22],
+  ['recitation_ready', 'Telegram', T('يوسف أحمد'), 'Student', 0.3], ['parent_result', 'WebPush', T('أحمد سعيد'), 'Parent', 0.5], ['parent_result', 'Telegram', T('سعيد خالد'), 'Parent', 0.6],
+  ['recitation_ready', 'InApp', T('زيد محمود'), 'Student', 1.2], ['plan_missing', 'Telegram', tName('tch-mohammad'), 'Teacher', 20], ['recitation_tomorrow', 'Telegram', T('مريم أحمد'), 'Student', 21],
+  ['recitation_tomorrow', 'WebPush', T('سارة محمود'), 'Student', 21], ['parent_missed', 'Telegram', T('ياسر أحمد'), 'Parent', 22],
 ].map(([kind, channel, receiverName, receiverRole, h], i) => ({id: `ml-${i}`, kind, sentAt: hoursAgo(h), status: 'Sent', channel, errorMessage: null, message: null, receiverId: null, receiverName, receiverRole, senderName: null}));
 
 /* ------------------------------------------------------------------ inbox */
 const INBOX = [
-  {id: 'n1', kind: 'message', body: 'تم قبول طلاب الدفعة الجديدة في حلقة الفجر، بارك الله فيكم.', senderName: 'إدارة مدرسة النور', isRead: false, createdAt: hoursAgo(2)},
-  {id: 'n2', kind: 'plan_missing', body: 'غدًا موعد الحلقة، وطالبان بلا مقرر تسميع: زيد محمود، بلال عمر.', senderName: null, isRead: false, createdAt: hoursAgo(20)},
+  {id: 'n1', kind: 'message', body: T('تم قبول طلاب الدفعة الجديدة في حلقة الفجر، بارك الله فيكم.'), senderName: T('إدارة مدرسة النور'), isRead: false, createdAt: hoursAgo(2)},
+  {id: 'n2', kind: 'plan_missing', body: T('غدًا موعد الحلقة، وطالبان بلا مقرر تسميع: زيد محمود، بلال عمر.'), senderName: null, isRead: false, createdAt: hoursAgo(20)},
 ];
 
 /* ------------------------------------------------------------------ teacher: students and recitation logs */
@@ -256,7 +271,7 @@ const studentRow = (s) => {
 };
 const range = (type, from, to, surah) => ({type, from, to, ...(surah ? {surah} : {})});
 const at = (d) => `${d}T00:00:00`;
-const recLog = (o) => ({studentId: 'stu-yusuf', teacherId: 'tch-mohammad', teacherName: 'أ. محمد سالم', createdByName: 'أ. محمد سالم', groupId: 'grp-fajr', completed: true,
+const recLog = (o) => ({studentId: 'stu-yusuf', teacherId: 'tch-mohammad', teacherName: tName('tch-mohammad'), createdByName: tName('tch-mohammad'), groupId: 'grp-fajr', completed: true,
   hifzContent: null, hifzAssignments: null, hifzPageCount: 0, hifzReminders: 0, hifzMistakes: 0, hifzMinorMistakes: 0, hifzCompleted: true, hifzFinalScore: 0, hifzMistakesDetails: null,
   revContent: null, revAssignments: null, revPageCount: 0, revReminders: 0, revMistakes: 0, revMinorMistakes: 0, revCompleted: true, revFinalScore: 0, revMistakesDetails: null,
   seasonId: 's-2026a', isLocked: false, isHafizLog: false, isTilawaLog: false, extraPoint: 0, notes: null, createdAt: hoursAgo(30), ...o});
@@ -276,22 +291,22 @@ const past = meetDays(4, -1);
 // The recitation the teacher is grading in the mushaf: Al-Mulk 1-12 (page 562), half marked
 const mulkNow = marksOn(562, [[7, 'reminder'], [26, 'minor'], [44, 'reminder'], [63, 'mistake'], [88, 'reminder'], [101, 'minor']]);
 const GRADING = recLog({id: 'log-grade', date: at(iso(today)), completed: false, hifzCompleted: false, revCompleted: false,
-  hifzContent: 'سورة الملك 1 - 12', hifzAssignments: [range('ayah', 1, 12, 67)], hifzPageCount: 1,
+  hifzContent: T('سورة الملك 1 - 12'), hifzAssignments: [range('ayah', 1, 12, 67)], hifzPageCount: 1,
   hifzReminders: cnt(mulkNow, 'reminder'), hifzMinorMistakes: cnt(mulkNow, 'minor'), hifzMistakes: cnt(mulkNow, 'mistake'), hifzMistakesDetails: mulkNow,
-  revContent: 'سورة عبس', revAssignments: [range('surah', 80, 80)], revPageCount: 2});
+  revContent: T('سورة عبس'), revAssignments: [range('surah', 80, 80)], revPageCount: 2});
 // Yusuf's record: the next recitation is prepared, the past ones are graded
 const LOGS = [
   recLog({id: 'log-next', date: at(nextDay), completed: false, hifzCompleted: false, revCompleted: false,
-    hifzContent: 'سورة الملك 13 - 30', hifzAssignments: [range('ayah', 13, 30, 67)], hifzPageCount: 2,
-    revContent: 'سورة التكوير', revAssignments: [range('surah', 81, 81)], revPageCount: 1}),
-  recLog({id: 'log-1', date: at(past[0]), hifzContent: 'سورة النبأ 31 - 40', hifzAssignments: [range('ayah', 31, 40, 78)], hifzPageCount: 1, hifzReminders: 1, hifzFinalScore: 99,
-    revContent: 'سورة الانفطار', revAssignments: [range('surah', 82, 82)], revPageCount: 1, revReminders: 2, revFinalScore: 98}),
-  recLog({id: 'log-2', date: at(past[1]), hifzContent: 'سورة النبأ 1 - 30', hifzAssignments: [range('ayah', 1, 30, 78)], hifzPageCount: 1, hifzReminders: 1, hifzMinorMistakes: 1, hifzFinalScore: 97,
-    revContent: 'سورة المطففين', revAssignments: [range('surah', 83, 83)], revPageCount: 2, revFinalScore: 100}),
-  recLog({id: 'log-3', date: at(past[2]), hifzContent: 'سورة النازعات 27 - 46', hifzAssignments: [range('ayah', 27, 46, 79)], hifzPageCount: 1, hifzReminders: 2, hifzFinalScore: 98,
-    revContent: 'سورة الانشقاق', revAssignments: [range('surah', 84, 84)], revPageCount: 1, revMinorMistakes: 2, revFinalScore: 96}),
-  recLog({id: 'log-4', date: at(past[3]), hifzContent: 'سورة النازعات 1 - 26', hifzAssignments: [range('ayah', 1, 26, 79)], hifzPageCount: 1, hifzFinalScore: 100,
-    revContent: 'سورة البروج', revAssignments: [range('surah', 85, 85)], revPageCount: 1, revReminders: 1, revFinalScore: 99}),
+    hifzContent: T('سورة الملك 13 - 30'), hifzAssignments: [range('ayah', 13, 30, 67)], hifzPageCount: 2,
+    revContent: T('سورة التكوير'), revAssignments: [range('surah', 81, 81)], revPageCount: 1}),
+  recLog({id: 'log-1', date: at(past[0]), hifzContent: T('سورة النبأ 31 - 40'), hifzAssignments: [range('ayah', 31, 40, 78)], hifzPageCount: 1, hifzReminders: 1, hifzFinalScore: 99,
+    revContent: T('سورة الانفطار'), revAssignments: [range('surah', 82, 82)], revPageCount: 1, revReminders: 2, revFinalScore: 98}),
+  recLog({id: 'log-2', date: at(past[1]), hifzContent: T('سورة النبأ 1 - 30'), hifzAssignments: [range('ayah', 1, 30, 78)], hifzPageCount: 1, hifzReminders: 1, hifzMinorMistakes: 1, hifzFinalScore: 97,
+    revContent: T('سورة المطففين'), revAssignments: [range('surah', 83, 83)], revPageCount: 2, revFinalScore: 100}),
+  recLog({id: 'log-3', date: at(past[2]), hifzContent: T('سورة النازعات 27 - 46'), hifzAssignments: [range('ayah', 27, 46, 79)], hifzPageCount: 1, hifzReminders: 2, hifzFinalScore: 98,
+    revContent: T('سورة الانشقاق'), revAssignments: [range('surah', 84, 84)], revPageCount: 1, revMinorMistakes: 2, revFinalScore: 96}),
+  recLog({id: 'log-4', date: at(past[3]), hifzContent: T('سورة النازعات 1 - 26'), hifzAssignments: [range('ayah', 1, 26, 79)], hifzPageCount: 1, hifzFinalScore: 100,
+    revContent: T('سورة البروج'), revAssignments: [range('surah', 85, 85)], revPageCount: 1, revReminders: 1, revFinalScore: 99}),
 ];
 
 /* ------------------------------------------------------------------ routes */
@@ -346,7 +361,7 @@ function route(method, p, q) {
     return paged(st ? JOIN_REQ.filter((r) => r.status === st) : JOIN_REQ, q);
   }
   if (p.startsWith('/join-requests/')) return ok(joinDetails(JOIN_REQ.find((r) => r.id === p.split('/').pop()) ?? JOIN_REQ[0]));
-  if (p === '/join/al-noor') return ok({organizationName: TENANT, title: JOIN_FORM.title, description: JOIN_FORM.description, isOpen: true, fields: JOIN_FORM.fields});
+  if (p === `/join/${SLUG}`) return ok({organizationName: TENANT, title: JOIN_FORM.title, description: JOIN_FORM.description, isOpen: true, fields: JOIN_FORM.fields});
   if (p === '/auto-messages') return ok(AUTO);
   if (p === '/notifications/log') return paged(LOGROWS, q, 50);
   if (p === '/notifications/reach') return ok({students: {total: 88, telegram: 64, webPush: 52, none: 0}, staff: {total: 7, telegram: 7, webPush: 5, none: 0}});
@@ -371,7 +386,7 @@ export function start() {
     LOG.write(`${new Date().toISOString()} ${ROLE} ${req.method} ${p}${url.search} -> ${out ? 'ok' : 'MISSING'}\n`);
     res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
     res.end(JSON.stringify(out ?? ok(null)));
-  }).listen(PORT, () => console.log(`staff mock api on ${PORT}`));
+  }).listen(PORT, () => console.log(`staff mock api on ${PORT} (${LANG})`));
 }
 
 /** Writes are accepted and forgotten: the screens are pictures, nothing is saved. */

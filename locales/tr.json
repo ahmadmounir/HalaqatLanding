@@ -140,6 +140,32 @@
                 "Her kurum için özel alan"
             ]
         },
+        "exams": {
+            "kicker": "Kur’an kursları için sınavlar ve sertifikalar",
+            "title": "Akıllı sınavlar, hafızlara yakışan sertifikalar",
+            "lead": "Hafız her öğrenciye ezberinden kendine özel bir sınav hazırlar; başaranlara herkesin doğrulayabileceği şık bir sertifika verir.",
+            "facts": [
+                "Her öğrenciye özel seçilen akıllı sorular",
+                "QR kodla doğrulanan sertifika",
+                "Kurumunuzun renkleri ve logosuyla tasarımlar",
+                "Sınavdan bir gün önce öğretmene, öğrenciye ve veliye hatırlatma"
+            ],
+            "cert": {
+                "org": "Nur Kur’an Kursu",
+                "title": "Başarı Belgesi",
+                "exam": "Amme cüzü sınavı",
+                "presented": "Nur Kur’an Kursu bu belgeyi takdirle sunar:",
+                "student": "Meryem Ahmed",
+                "body": "Otuzuncu cüz sınavını pekiyi derecesiyle başardığı için. Allah onu Kur’an ehlinden eylesin.",
+                "signer1": "Sınav hocası",
+                "name1": "Fatma Salim Hoca",
+                "signer2": "Kurs müdürü",
+                "name2": "Hatice Nur Hoca",
+                "serial": "Belge no",
+                "verified": "Doğrulandı",
+                "alt": "Amme cüzü sınavını geçen öğrenciye Hafız sertifikası, doğrulama için QR kodlu"
+            }
+        },
         "apps": {
             "kicker": "Öğrenci ve veliler için hafızlık takip uygulaması",
             "title": "Her öğrencinin ve velinin elinde",

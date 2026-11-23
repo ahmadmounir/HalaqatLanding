@@ -55,6 +55,20 @@ export const Instagram = (p: IconProps) => (
 );
 
 /** The mark «صوت المصحف»: nine bars of a reciting voice, the gold one the mushaf's spine (brandGeometry). */
+// The exams section (lucide shapes: sparkles, qr-code, palette, bell)
+export const Sparkles = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4M22 5h-4M4 17v2M5 18H3" /></svg>
+);
+export const QrCode = (p: IconProps) => (
+  <svg {...base} {...p}><rect x="3" y="3" width="6" height="6" rx="1" /><rect x="15" y="3" width="6" height="6" rx="1" /><rect x="3" y="15" width="6" height="6" rx="1" /><path d="M15 15h2v2h-2zM19 19h2v2h-2zM15 19v2M19 15h2" /></svg>
+);
+export const Palette = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3.5-4 3.5h-1.6a1.9 1.9 0 0 0-1.4 3.2A1.9 1.9 0 0 1 13.6 22z" /><circle cx="7.5" cy="10.5" r="1" fill="currentColor" /><circle cx="12" cy="7" r="1" fill="currentColor" /><circle cx="16.5" cy="10.5" r="1" fill="currentColor" /></svg>
+);
+export const Bell = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+);
+
 const BARS = [
   { x: 0, y: 18, h: 154, ring: 4 },
   { x: 40, y: 0, h: 184, ring: 3 },

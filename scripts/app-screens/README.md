@@ -1,25 +1,88 @@
-# The staff screens of the landing page
+# The app's screens on the landing page
 
-The row «في يد كل معلم وإداري» (`components/lp/staff.tsx`) shows real screens of the app (HalaqatUI) as a teacher and
-an administrator see them on a phone. They are captured from the running app against a **fake API with made-up data**
-(مدرسة النور, أ. محمد سالم, يوسف أحمد…, the tutorial films' world). Never point this at the real backend or use real
-people's data. The student and parent screens of the other row come from
-`HafizTutorialVideo/learners/capture` (same method).
+The page shows real screens of the app (HalaqatUI), **in the visitor's language**: Arabic pictures in `public/lp/`,
+English and Turkish ones with the same file names in `public/lp/en/` and `public/lp/tr/`. `lib/screens.ts`
+(`screen(name, language)`) gives each component the file and its size (`staff.tsx`, `apps.tsx`, `admin.tsx`, and the
+JSON-LD screenshots in `lib/seo.ts`); a new picture or a new height goes there.
 
-1. Fake API (read-only, port 5397): `node mock-api.mjs 5397`. The role (Teacher / Admin) comes from the unsigned demo
-   token the capture browser puts in localStorage. It reads the mushaf pages from `HalaqatUI/public/mushaf/pages` and
-   the default wording of the automatic messages from `HalaqatBackend/Resources/SharedResource*.resx`.
-2. The app on a test port (never the owner's own): best from a clean copy of the committed app, so unfinished work of
-   other sessions does not end up in the pictures, e.g. `git -C ../HalaqatUI archive HEAD | tar -x -C <copy>`, link its
-   `node_modules`, then in the copy
-   `VITE_API_URL=http://localhost:5397/v1 VITE_COMMON_API_URL=http://localhost:5397/v1 npx vite --port 3059 --strictPort`.
-   The mushaf fonts load from the files Worker, so the machine needs internet.
-3. Captures: in a folder with `npm i puppeteer-core@24`, run `node shoot.mjs jobs.json <out>` (Chrome at
-   `C:/Program Files/Google/Chrome/Application/chrome.exe`). Each job is a 390×722 phone screen at DPR 2: the frame's own
-   proportions, so nothing is cropped on the page.
-4. `python publish.py <out>` writes `public/lp/staff-*.webp` (540×1000, about 10–80 KB each).
-5. Stop both servers afterwards (ports 5397 / 3059).
+- the row «في يد كل معلم وإداري» (`staff.tsx`): `staff-*` (7), a teacher and an administrator on a phone;
+- the apps row (`apps.tsx`): `student-home`, `student-mistakes`, `student-goals`, `student-certificate`, `parent-child`,
+  `reciters`, `ayah-share`;
+- the administrators' section (`admin.tsx`): `dashboard`, `dashboard-form` (desktop, 1220×760).
 
-Dates in the fake data follow the day of the capture (the halaqa meets on Sunday, Tuesday and Thursday), so a new
-capture shows current dates. The registration link in `staff-join` is written into the field by the job
-(`portal.alhafiz.app/join/al-noor`), since the app would show the test address.
+All are captured against a **fake API with made-up data**. Never point this at the real backend or use real people's
+data. The made-up world is the tutorial films' one, and reads naturally in each language:
+
+| | Arabic | English | Turkish |
+|---|---|---|---|
+| organization | مدرسة النور | Al-Noor School | Nur Kur'an Kursu |
+| teacher | أ. محمد سالم | Ustadh Muhammad Salim | Muhammed Salim Hoca |
+| student / parent | يوسف أحمد / أحمد سعيد | Yusuf Ahmed / Ahmed Saeed | Yusuf Ahmed / Ahmed Said |
+| halaqa | حلقة الفجر | Al-Fajr Halaqa | Fecr Halkası |
+
+The Quran text stays Arabic in every language. `mushaf-582-*` (the hero's Quran page) is not an app screen and has
+one version for all languages.
+
+## The fake APIs (read-only, port 5397)
+
+- Staff screens and the desktop ones: `node mock-api.mjs 5397 <ar|en|tr>`. The Arabic texts are written in
+  `mock-api.mjs`; the English and Turkish ones are in `names.mjs`, keyed by the Arabic (a missing key prints
+  `no en text for …` and stays Arabic). The role (Teacher / Admin) comes from the unsigned demo token the capture
+  browser puts in localStorage. It reads the mushaf pages from `HalaqatUI/public/mushaf/pages` and the default wording
+  of the automatic messages from `HalaqatBackend/Resources/SharedResource*.resx`. Dates follow the day of the capture
+  (the halaqa meets on Sunday, Tuesday and Thursday).
+- Student and parent screens: Arabic from `HafizTutorialVideo/learners/capture` (`mock-api.mjs`, the film's tool);
+  English and Turkish from `learners/mock-api-en.mjs` / `learners/mock-api-tr.mjs` here (the films' English and
+  Turkish mocks with the landing's names above). This world lives on **2026-11-09 18:30 Istanbul** (next recitation
+  "tomorrow", Tuesday 10 Nov), so these captures fix the browser's clock (`CLOCK`).
+
+## The app on a test port
+
+From a clean copy of the committed app (never the owner's checkout, never ports 3000 / 3001 / 5261):
+
+```sh
+git -C ../HalaqatUI archive HEAD | tar -x -C <copy>
+cmd /c mklink /J <copy>\node_modules D:\Ahmad\Work\Hafiz\HalaqatUI\node_modules
+```
+
+and in the copy a `vite.capture.config.ts`, so Vite keeps its cache in the copy (the owner's `node_modules/.vite` is
+shared through the junction) and serves the phone field's flag pictures through the junction:
+
+```ts
+import base from './vite.config'
+import { mergeConfig } from 'vite'
+export default mergeConfig(base, { cacheDir: './.vite-capture', resolve: { preserveSymlinks: true } })
+```
+
+then `VITE_API_URL=http://localhost:5397/v1 VITE_COMMON_API_URL=http://localhost:5397/v1 node node_modules/vite/bin/vite.js --config vite.capture.config.ts --port 3059 --strictPort`.
+The mushaf fonts load from files.alhafiz.app, so the machine needs internet. Afterwards remove the junction with
+`cmd /c rmdir <copy>\node_modules` (never by deleting its contents).
+
+## Captures
+
+In a folder with `npm i puppeteer-core@24`, copy `shoot.mjs` there (Chrome at
+`C:/Program Files/Google/Chrome/Application/chrome.exe`). `LANG_SCREENS` sets the app's language (default `ar`).
+
+| pictures | API | command |
+|---|---|---|
+| staff, Arabic | `mock-api.mjs 5397 ar` | `node shoot.mjs <here>/jobs.json out-ar` |
+| staff, English / Turkish | `mock-api.mjs 5397 en` / `tr` | `LANG_SCREENS=en node shoot.mjs <here>/jobs.en.json out-en` (`tr`: `jobs.tr.json`) |
+| desktop, any language | `mock-api.mjs 5397 <lang>` | `LANG_SCREENS=<lang> node shoot.mjs <here>/jobs-desktop.json out-<lang>` |
+| students / parents, English | `learners/mock-api-en.mjs 5397` | `LANG_SCREENS=en CLOCK=2026-11-09T15:30:00Z TZONE=Europe/London node shoot.mjs <here>/learners/jobs.en.json out-en` |
+| students / parents, Turkish | `learners/mock-api-tr.mjs 5397` | `LANG_SCREENS=tr CLOCK=2026-11-09T15:30:00Z node shoot.mjs <here>/learners/jobs.tr.json out-tr` |
+
+The jobs differ by language only where a step finds something by its text (the surah picker's placeholder and
+"68. Al-Qalam", the statistics tabs, "Listen", "Share the ayah"…). Staff phone screens are 390×722 CSS px at DPR 2 (the
+frame's own proportions, nothing is cropped on the page); the student / parent ones 390×844 (`student-home` and
+`student-goals` are the whole page); the desktop ones 1220×760 at DPR 2. The registration link in `staff-join` is
+written into the field by the job (`portal.alhafiz.app/join/al-noor`, Turkish `/join/nur`), since the app would show
+the test address.
+
+## Publish
+
+`python publish.py <out folder> [--lang en|tr] [names...]` writes WebP (quality 80): phone screens 540 px wide
+(staff 540×1000), desktop 1220×760; Arabic to `public/lp/`, others to `public/lp/<lang>/`. Without names it takes
+every `staff-*.png`. If a full-page picture's height changes, update it in `lib/screens.ts`.
+
+Look at every picture before keeping it (cut-off or untranslated text). Stop both servers afterwards (port 5397 and
+3059; Vite can outlive its shell, kill it by PID).

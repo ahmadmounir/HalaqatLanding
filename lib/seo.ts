@@ -2,6 +2,7 @@
 // Telegram, X, LinkedIn, Facebook) read.
 import type { Metadata } from "next";
 import { translations } from "@/lib/translations";
+import { screen, type ScreenName } from "@/lib/screens";
 import { legalContent } from "@/lib/legal-content";
 import { CONTACT_EMAIL, INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/lib/contact";
 import { PERIODS, PLAN_ORDER, PLAN_STUDENTS, PRICES, type PlanId } from "@/lib/plans";
@@ -70,20 +71,16 @@ export function pageMetadata(
 /** The page's own screenshots (same files and the same alt texts as on the page). */
 function screenshots(language: Language) {
   const lp = translations[language].lp;
-  const shot = (path: string, width: number, height: number, caption: string) => ({
-    "@type": "ImageObject",
-    url: `${SITE_URL}${path}`,
-    contentUrl: `${SITE_URL}${path}`,
-    width,
-    height,
-    caption,
-  });
+  const shot = (name: ScreenName, caption: string) => {
+    const { src, w, h } = screen(name, language);
+    return { "@type": "ImageObject", url: `${SITE_URL}${src}`, contentUrl: `${SITE_URL}${src}`, width: w, height: h, caption };
+  };
   return [
-    shot("/lp/dashboard.webp", 1220, 760, lp.admin.alt1),
-    shot("/lp/dashboard-form.webp", 1220, 760, lp.admin.alt2),
-    shot("/lp/staff-grading.webp", 540, 1000, lp.staff.screens[0].alt),
-    shot("/lp/student-home.webp", 540, 1960, lp.apps.screens[0].alt),
-    shot("/lp/parent-child.webp", 540, 1169, lp.apps.screens[4].alt),
+    shot("dashboard", lp.admin.alt1),
+    shot("dashboard-form", lp.admin.alt2),
+    shot("staff-grading", lp.staff.screens[0].alt),
+    shot("student-home", lp.apps.screens[0].alt),
+    shot("parent-child", lp.apps.screens[4].alt),
   ];
 }
 

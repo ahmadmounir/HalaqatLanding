@@ -140,6 +140,32 @@
                 "A private space for each organization"
             ]
         },
+        "exams": {
+            "kicker": "Exams and certificates for Quran schools",
+            "title": "Smart exams. Certificates worthy of a hafiz.",
+            "lead": "Hafiz builds every student an exam of their own from what they memorized, and gives those who pass a beautiful certificate anyone can verify.",
+            "facts": [
+                "Smart questions chosen for each student",
+                "Certificates with a QR check",
+                "Designs in your colors, with your logo",
+                "A reminder the day before, for teacher, student and parent"
+            ],
+            "cert": {
+                "org": "Al-Noor School",
+                "title": "Certificate of Achievement",
+                "exam": "Juz ʿAmma exam",
+                "presented": "Al-Noor School proudly presents this certificate to",
+                "student": "Maryam Ahmed",
+                "body": "for passing the exam of the thirtieth juz with excellence. May Allah make her among the people of the Quran.",
+                "signer1": "Examiner",
+                "name1": "Ustadha Fatima Salim",
+                "signer2": "Principal",
+                "name2": "Ustadha Khadija Nour",
+                "serial": "Certificate no.",
+                "verified": "Verified",
+                "alt": "A Hafiz certificate for passing the Juz ʿAmma exam, with a QR code to verify it"
+            }
+        },
         "apps": {
             "kicker": "Hifz tracking app for students and parents",
             "title": "In every student's and parent's hand",

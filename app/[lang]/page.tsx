@@ -5,6 +5,7 @@ import { Hero } from "@/components/lp/hero";
 import { Messages } from "@/components/lp/messages";
 import { Staff } from "@/components/lp/staff";
 import { Admin } from "@/components/lp/admin";
+import { Exams } from "@/components/lp/exams";
 import { Apps } from "@/components/lp/apps";
 import { Pricing } from "@/components/lp/pricing";
 import { Faq } from "@/components/lp/faq";
@@ -33,6 +34,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Messages />
         <Staff />
         <Admin />
+        <Exams />
         <Apps />
         <Pricing />
         <Faq />
