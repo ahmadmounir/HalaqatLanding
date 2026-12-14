@@ -1,0 +1,334 @@
+{
+    "nav": {
+        "brand": "Hafiz"
+    },
+    "seo": {
+        "siteName": "Hafiz",
+        "title": "Hafiz — Qur’on yodlash va halqalarni boshqarish ilovasi",
+        "description": "Yod topshirishni Mushaf sahifasida baholang, har bir o‘quvchining yodlash va takrorlashini kuzating, eslatmalar avtomatik ketsin. 20 o‘quvchigacha bepul.",
+        "shareTitle": "Hafiz — har bir yod topshirish, har bir o‘quvchi bir joyda",
+        "shareDescription": "Qur’on halqalari va hofizlik maktablarini boshqarish: yod topshirish, Mushafda baholash, statistika va avtomatik eslatmalar. 20 o‘quvchigacha bepul.",
+        "imageAlt": "Hafiz: Qur’on maktabining boshqaruv paneli va o‘quvchiga yuborilgan eslatma",
+        "appCategory": "Qur’on maktabini boshqarish",
+        "disambiguation": "Qur’on yodlash (hofizlik) halqalari va maktablarini yuritish uchun bulutli dastur, alhafiz.app saytida",
+        "audience": "Qur’on maktablari va yodlash halqalari, ularning ustozlari, o‘quvchilari va ota-onalari",
+        "browserRequirements": "Zamonaviy veb-brauzer; Android, iOS va kompyuterlarga veb-ilova (PWA) sifatida o‘rnatiladi."
+    },
+    "lp": {
+        "nav": {
+            "home": "Hafiz — bosh sahifa",
+            "sections": "Sahifa bo‘limlari",
+            "grade": "Baholash",
+            "messages": "Xabarlar",
+            "staff": "Ustoz va ma’muriyat",
+            "apps": "O‘quvchi va ota-ona",
+            "pricing": "Narxlar",
+            "login": "Kirish",
+            "start": "Bepul boshlash",
+            "language": "Til"
+        },
+        "hero": {
+            "kicker": "Qur’on maktabi va halqalarni boshqarish platformasi",
+            "title1": "Har bir yod topshirish —",
+            "title2": "Mushaf sahifasida.",
+            "lead": "Hafiz — Qur’on yodlash (hofizlik) halqalari va maktablari uchun bulutli platforma: ustoz har bir yod topshirishni Mushaf sahifasidagi so‘zga bosib baholaydi, administratorlar har bir halqa va o‘quvchini kuzatib boradi, ota-onalar farzandining yodlash va takrorlashini ko‘radi, eslatmalar esa avtomatik yuboriladi.",
+            "cta": "Bepul boshlash",
+            "try": "Baholab ko‘ring",
+            "note": "20 o‘quvchigacha bepul.",
+            "tap": "Istalgan so‘zga bosing va baholang.",
+            "panelTap": "Sahifadagi istalgan so‘zga bosing va xuddi ustoz kabi baholang.",
+            "student": "Yusuf Ahmad",
+            "assignment": "Yodlash · Naba 1–30",
+            "outOf": "100 dan",
+            "pass": "O‘tish bali 80",
+            "none": "Ayirma yo‘q",
+            "deducted": "−{n} ball",
+            "reset": "Qaytadan",
+            "score": "Baho {n}",
+            "surah": "Naba surasi",
+            "page": "582-sahifa",
+            "pageAria": "Mushaf, 582-sahifa, Naba surasi",
+            "pageAlt": "Madina Mushafining 582-sahifasi: Naba surasi, 1–30-oyatlar, ikki so‘zda ustoz belgilari bilan: «kallā» so‘zida eslatma va «al-muʿṣirāt» so‘zida kichik xato.",
+            "marks": {
+                "r": "Eslatma",
+                "m": "Kichik xato",
+                "x": "Xato",
+                "clear": "Tozalash"
+            },
+            "ayah": "{n}-oyat",
+            "menuAria": "So‘zni baholash"
+        },
+        "messages": {
+            "kicker": "O‘quvchi va ota-onalar uchun avtomatik eslatmalar",
+            "title": "O‘zi yuboriladigan xabarlar",
+            "intro": "Tanlovni o‘zgartiring va xabarni kuzating.",
+            "who": "Kim oladi?",
+            "student": "O‘quvchi",
+            "parent": "Ota-ona",
+            "boy": "Yusuf",
+            "girl": "Maryam",
+            "aboutBoy": "Yusuf haqida",
+            "aboutGirl": "Maryam haqida",
+            "kind": "Qaysi xabar?",
+            "reminder": "Yod topshirish eslatmasi",
+            "result": "Yod topshirish natijasi",
+            "missed": "Bugun topshirilmadi",
+            "lang": "Oluvchining o‘z tilida.",
+            "channels": "Ilovada va undan tashqarida.",
+            "inApp": "Ilovada",
+            "always": "Doimo",
+            "telegram": "Telegram",
+            "browser": "Brauzer bildirishnomalari",
+            "browserChip": "Brauzer"
+        },
+        "staff": {
+            "kicker": "Qur’on ustozlari va administratorlari uchun",
+            "title": "Har bir ustoz va administrator qo‘lida",
+            "lead": "Ustozlar Mushafda baholaydi; ma’muriyat telefonidan kuzatib boradi.",
+            "prev": "Oldingi ekran",
+            "next": "Keyingi ekran",
+            "rowAria": "Ustoz va administratorlar ko‘radigan ilova ekranlari",
+            "screens": [
+                {
+                    "name": "Mushafda baholash",
+                    "text": "Eslatma yoki xato so‘zning o‘zida; baho o‘zi hisoblanadi.",
+                    "alt": "Baholash rejimidagi Mulk surasi sahifasi, so‘z ustida eslatma va xato menyusi ochiq"
+                },
+                {
+                    "name": "Yod topshirish rejasi",
+                    "text": "Halqa kunlarida har bir o‘quvchi uchun yodlash va takrorlash.",
+                    "alt": "Yod topshirish qo‘shish oynasi: sana, yodlash va takrorlash"
+                },
+                {
+                    "name": "Har bir o‘quvchi tarixi",
+                    "text": "Har bir yod topshirish sanasi va bahosi bilan, hamda bajarilish foizi.",
+                    "alt": "O‘quvchining yod topshirishlar tarixi: bajarilish foizi, qatnashmasliklar va baholangan yod topshirishlar"
+                },
+                {
+                    "name": "Ma’muriyat bosh sahifasi",
+                    "text": "Tashkilot ko‘rsatkichlari va halqalar reytingi telefonda.",
+                    "alt": "Ma’muriyat bosh sahifasi: o‘quvchilar, ustozlar va halqalar, halqalar reytingi bilan"
+                },
+                {
+                    "name": "Reytinglar",
+                    "text": "O‘quvchilar baho yoki ballar bo‘yicha saralanadi va har bir yod topshirishdan so‘ng yangilanadi.",
+                    "alt": "Baholar bo‘yicha o‘quvchilar reytingi"
+                },
+                {
+                    "name": "Ro‘yxatdan o‘tish havolasi",
+                    "text": "O‘quvchilar o‘zlari ro‘yxatdan o‘tadi; ma’muriyat qabul qiladi yoki rad etadi.",
+                    "alt": "Tashkilotning ro‘yxatdan o‘tish havolasi va qaror kutayotgan qo‘shilish so‘rovlari"
+                },
+                {
+                    "name": "Avtomatik xabarlar",
+                    "text": "Har bir avtomatik xabarni kim va qaysi kanal orqali olgani.",
+                    "alt": "Xabarlar jurnali: bildirishnomalarni kim oladi, Telegram va brauzer bildirishnomasi orqali yuborilgan xabarlar"
+                }
+            ]
+        },
+        "admin": {
+            "kicker": "Qur’on maktabini boshqarish paneli",
+            "title": "Ma’muriyat har bir halqani ko‘radi",
+            "lead": "O‘quvchilar, ustozlar, halqalar va statistika bitta panelda.",
+            "alt1": "Hafizdagi maktab bosh sahifasi: o‘quvchilar, ustozlar va halqalar, halqa va o‘quvchilar reytingi bilan",
+            "alt2": "Hafizdagi o‘quvchi qo‘shish oynasi",
+            "season": "Mavsumlar natijalarini saqlaydi",
+            "seasonNote": "O‘tgan mavsum o‘z ko‘rsatkichlarini saqlab qoladi.",
+            "facts": [
+                "Halqa va o‘quvchilar reytingi",
+                "Excelga eksport",
+                "Har bir tashkilot uchun alohida maydon"
+            ]
+        },
+        "exams": {
+            "kicker": "Qur’on maktablari uchun imtihon va sertifikatlar",
+            "title": "Aqlli imtihonlar. Hofizga munosib sertifikatlar.",
+            "lead": "Hafiz har bir o‘quvchiga u yodlagan qismlardan alohida imtihon tuzadi va imtihondan o‘tganlarga istalgan kishi tekshira oladigan chiroyli sertifikat beradi.",
+            "facts": [
+                "Har bir o‘quvchi uchun tanlangan aqlli savollar",
+                "QR kod bilan tekshiriladigan sertifikatlar",
+                "Sizning ranglaringiz va logotipingiz bilan dizaynlar",
+                "Bir kun oldin ustoz, o‘quvchi va ota-onaga eslatma"
+            ],
+            "cert": {
+                "org": "An-Nur maktabi",
+                "title": "Yutuq sertifikati",
+                "exam": "Amma porasi imtihoni",
+                "presented": "An-Nur maktabi ushbu sertifikatni faxr bilan topshiradi:",
+                "student": "Maryam Ahmad",
+                "body": "O‘ttizinchi pora imtihonini a’lo darajada topshirgani uchun. Alloh uni Qur’on ahlidan qilsin.",
+                "signer1": "Imtihon oluvchi",
+                "name1": "Fotima Salim ustoza",
+                "signer2": "Direktor",
+                "name2": "Xadicha Nur ustoza",
+                "serial": "Sertifikat raqami",
+                "verified": "Tasdiqlangan",
+                "alt": "Amma porasi imtihonidan o‘tgani uchun Hafiz sertifikati, tekshirish uchun QR kod bilan"
+            }
+        },
+        "apps": {
+            "kicker": "O‘quvchi va ota-onalar uchun hofizlikni kuzatish ilovasi",
+            "title": "Har bir o‘quvchi va ota-ona qo‘lida",
+            "lead": "Brauzerdan o‘rnatiladigan telefon ilovasi.",
+            "prev": "Oldingi ekran",
+            "next": "Keyingi ekran",
+            "rowAria": "O‘quvchi va ota-ona ilovasi ekranlari",
+            "screens": [
+                {
+                    "name": "Bosh sahifa",
+                    "text": "Natijalar, sahifalar va keyingi yod topshirish.",
+                    "alt": "O‘quvchi ilovasining bosh ekrani"
+                },
+                {
+                    "name": "Mushafdagi xatolar",
+                    "text": "Ustoz belgilagan har bir so‘z o‘z joyida.",
+                    "alt": "So‘zlari ustoz baholashiga ko‘ra ranglangan Mushaf sahifasi"
+                },
+                {
+                    "name": "Maqsadlar",
+                    "text": "Aniq maqsad va qancha qolgani.",
+                    "alt": "Maqsadlar ekrani"
+                },
+                {
+                    "name": "Mavsum sertifikati",
+                    "text": "Mavsum oxirida o‘quvchi nomiga rivojlanish sertifikati.",
+                    "alt": "Mavsum rivojlanish sertifikati"
+                },
+                {
+                    "name": "Ota-onalar",
+                    "text": "Farzandining yod topshirishlari va natijalari, hamda nazoratchiga xabar.",
+                    "alt": "Ota-ona ekrani: farzandining statistikasi"
+                },
+                {
+                    "name": "Topshirishdan oldin tinglang",
+                    "text": "Sakkiz qori, yuklab olingach internetsiz ham.",
+                    "alt": "Qorini tanlash"
+                },
+                {
+                    "name": "Oyatni ulashing",
+                    "text": "Istalgan oyatning chiroyli surati — bosib turish bilan.",
+                    "alt": "Ulashishga tayyor oyat surati"
+                }
+            ]
+        },
+        "pricing": {
+            "kicker": "Hafiz narxlari",
+            "title": "Maktabingiz bilan birga o‘sadigan tariflar",
+            "sub": "Har bir tarifda barcha imkoniyatlar bor; faqat o‘quvchilar soni farq qiladi.",
+            "periodAria": "Obuna muddati",
+            "year": "Yillik",
+            "half": "6 oy",
+            "saving": "Eng foydali",
+            "perYear": "yiliga",
+            "perHalf": "har 6 oyda",
+            "free": "Bepul",
+            "custom": "Kelishilgan",
+            "recommended": "Tavsiya etiladi",
+            "plans": {
+                "starter": {
+                    "name": "Boshlang‘ich",
+                    "students": "20 o‘quvchigacha"
+                },
+                "basic": {
+                    "name": "Asosiy",
+                    "students": "21 dan 50 gacha o‘quvchi"
+                },
+                "pro": {
+                    "name": "Pro",
+                    "students": "51 dan 150 gacha o‘quvchi"
+                },
+                "enterprise": {
+                    "name": "Korporativ",
+                    "students": "150 dan ortiq o‘quvchi"
+                }
+            },
+            "subscribe": "WhatsApp orqali obuna bo‘lish",
+            "contact": "Biz bilan bog‘laning",
+            "startFree": "Bepul boshlash",
+            "periodNames": {
+                "annual": "bir yil",
+                "semester": "6 oy"
+            },
+            "waSubscribe": "Assalomu alaykum, {plan} tarifiga {period} muddatga obuna bo‘lmoqchiman. Jami: {total}",
+            "waEnterprise": "Assalomu alaykum, tashkilotimiz uchun Korporativ tarif haqida so‘ramoqchi edim.",
+            "includedAria": "Har bir tarifga kiradi",
+            "included": [
+                "Mushafda baholash",
+                "Statistika va eksport",
+                "Avtomatik eslatmalar",
+                "O‘quvchi va ota-ona ilovasi",
+                "Ko‘p tilli",
+                "Tashkilotingiz uchun alohida maydon"
+            ]
+        },
+        "faq": {
+            "kicker": "Hafiz haqida",
+            "title": "Ko‘p beriladigan savollar",
+            "more": "Javobingizni topmadingizmi?",
+            "ask": "WhatsAppda so‘rang",
+            "items": [
+                {
+                    "question": "Qanday boshlaymiz?",
+                    "answer": "Emailingiz bilan Hafiz hisobini yarating va tashkilotingiz ma’lumotlarini yuboring; so‘rovni ko‘rib chiqqach, tashkilotingiz maydonini ochamiz. So‘ng halqalar, ustozlar va o‘quvchilarni qo‘shasiz yoki o‘quvchilarga tashkilotingizning ro‘yxatdan o‘tish havolasini yuborasiz, biz esa WhatsApp orqali sozlashda yordam beramiz."
+                },
+                {
+                    "question": "Hafiz qancha turadi?",
+                    "answer": "Hafiz 20 o‘quvchigacha barcha imkoniyatlari bilan bepul. Asosiy tarif (21–50 o‘quvchi) yiliga $360 yoki 6 oyga $230, Pro tarif (51–150 o‘quvchi) yiliga $600 yoki 6 oyga $380. 150 dan ortiq o‘quvchi uchun Korporativ tarif narxi har bir tashkilot bilan alohida kelishiladi."
+                },
+                {
+                    "question": "O‘quvchilarga Telegram kerakmi?",
+                    "answer": "Yo‘q. Hafizdagi har bir xabar, masalan, yod topshirish eslatmasi va uning natijasi ilova ichida ko‘rinadi. Xabarlarni ilovadan tashqarida ham olishni istaganlar brauzer bildirishnomalari yoki Telegramni yoqishi mumkin."
+                },
+                {
+                    "question": "Ota-onalar farzandlarini kuzata oladimi?",
+                    "answer": "Ha. Ota-onalarning Hafizda o‘z hisobi bor: unda ular farzandlarining yod topshirishlari va natijalarini ko‘radi, har bir yod topshirish natijasini avtomatik oladi va ilovadan halqa nazoratchisiga xabar yoza oladi."
+                },
+                {
+                    "question": "Mushaf internetsiz ishlaydimi?",
+                    "answer": "Ha. Hafizdagi Mushaf — Malik Fahd majmuasi xatidagi Madina Mushafi (hijriy 1421-yil nashri); mundarijadan yuklab olingach, internetsiz ishlaydi. Unda sakkiz qorining qiroatini ham tinglashingiz mumkin."
+                },
+                {
+                    "question": "Ma’lumotlarimiz boshqalardan alohida saqlanadimi?",
+                    "answer": "Ha. Hafizdagi har bir tashkilotning boshqa hech bir tashkilot ko‘ra olmaydigan o‘z maydoni bor, uning ichida esa har kim o‘z roli ruxsat bergan narsani ko‘radi: administratorlar, ustozlar, o‘quvchilar va ota-onalar. Platformaga ulanish doimo shifrlangan."
+                },
+                {
+                    "question": "Hafiz qaysi tillarni qo‘llab-quvvatlaydi?",
+                    "answer": "Hafiz o‘zbek, arab, ingliz, turk va rus tillarini qo‘llab-quvvatlaydi. Har kim ilova tilini o‘zi tanlaydi, avtomatik xabarlar esa ularni o‘qiydigan kishining tilida keladi."
+                }
+            ]
+        },
+        "finale": {
+            "title1": "Halqangizni",
+            "title2": "bugun boshlang.",
+            "text": "20 o‘quvchigacha bepul, boshlashda esa yordam beramiz.",
+            "dialogTitle": "Tashkilotingizni ro‘yxatdan o‘tkazing",
+            "org": "Tashkilot nomi",
+            "orgExample": "An-Nur masjidi halqalari",
+            "size": "O‘quvchilar soni",
+            "small": "20 tagacha",
+            "large": "20 tadan ortiq",
+            "start": "Bepul boshlash",
+            "whatsapp": "WhatsAppda yozing",
+            "waMessage": "Assalomu alaykum, {name} nomidan Hafizda ro‘yxatdan o‘tmoqchimiz. Bizda 20 tadan ortiq o‘quvchi bor.",
+            "fallbackName": "tashkilotimiz",
+            "haveAccount": "Hisobingiz bormi?",
+            "login": "Kirish"
+        },
+        "footer": {
+            "about": "Qur’on yodlash halqalari uchun platforma: yod topshirish, kuzatuv va xabarlar bir joyda.",
+            "product": "Platforma",
+            "start": "Boshlash",
+            "legal": "Huquqiy ma’lumot",
+            "language": "Til",
+            "signup": "Hisob yaratish",
+            "login": "Kirish",
+            "faq": "Savollar",
+            "privacy": "Maxfiylik siyosati",
+            "terms": "Foydalanish shartlari",
+            "rights": "Barcha huquqlar himoyalangan.",
+            "whatsapp": "WhatsApp",
+            "email": "Email",
+            "instagram": "Instagram"
+        }
+    }
+}

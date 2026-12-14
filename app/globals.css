@@ -51,7 +51,8 @@
   --s-small: 14px;
 
   --radius: 16px;
-  --display: var(--font-almarai), var(--font-plex-arabic), system-ui, sans-serif;
+  /* Almarai and Plex Sans Arabic have no Russian letters: they come from IBM Plex Sans (Cyrillic subset) */
+  --display: var(--font-almarai), var(--font-plex-arabic), var(--font-plex), system-ui, sans-serif;
   --text-face: var(--font-plex-arabic), var(--font-plex), system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -447,6 +448,12 @@ section[id], #grade { scroll-margin-top: calc(var(--nav-h) + 8px); }
 }
 
 /* ── Tablet ── */
+/* Section links + five language links + two buttons do not fit one row until ~1280px: the globe menu there */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .lang { display: none; }
+  .lang-menu { display: block; }
+}
+
 @media (max-width: 1100px) {
   .nav-links { display: none; }
   .hero h1 { grid-column: 1 / -1; }
@@ -549,8 +556,8 @@ section[id], #grade { scroll-margin-top: calc(var(--nav-h) + 8px); }
   .nav .logo img { height: 26px; }
 }
 
-/* ── English and Turkish: Latin text first, the layout mirrors ── */
-:root:lang(en), :root:lang(tr) { --text-face: var(--font-plex), var(--font-plex-arabic), system-ui, sans-serif; }
+/* ── Left-to-right pages (English, Turkish, Russian, Uzbek): Latin / Cyrillic text first, the layout mirrors ── */
+:root[dir="ltr"] { --text-face: var(--font-plex), var(--font-plex-arabic), system-ui, sans-serif; }
 [dir="ltr"] .stage { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
 [dir="ltr"] .apps { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
 [dir="ltr"] .apps-staff { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
@@ -559,8 +566,8 @@ section[id], #grade { scroll-margin-top: calc(var(--nav-h) + 8px); }
 [dir="ltr"] .finale { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
 [dir="ltr"] .arrow svg, [dir="ltr"] .btn .flip { transform: scaleX(-1); }
 [dir="ltr"] .admin-photo img { object-position: top left; }
-:lang(en) .hero h1, :lang(tr) .hero h1, :lang(en) .finale h2, :lang(tr) .finale h2 { line-height: 1.12; }
-:lang(en) .hero h1, :lang(tr) .hero h1 { grid-column: 1 / span 10; }
+[dir="ltr"] .hero h1, [dir="ltr"] .finale h2 { line-height: 1.12; }
+[dir="ltr"] .hero h1 { grid-column: 1 / span 10; }
 .mushaf .mp-body, .word-menu .wm-glyph { direction: rtl; }
 
 /* ── Legal pages (privacy, terms) ── */
@@ -592,7 +599,7 @@ section[id], #grade { scroll-margin-top: calc(var(--nav-h) + 8px); }
 @keyframes price-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes xfade { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
-/* English and Turkish run longer than Arabic: their two headline lines get a little less size on a phone */
+/* Left-to-right languages run longer than Arabic: their two headline lines get a little less size on a phone */
 @media (max-width: 760px) {
-  :lang(en) .hero h1, :lang(tr) .hero h1, :lang(en) .finale h2, :lang(tr) .finale h2 { font-size: 8.4vw; }
+  [dir="ltr"] .hero h1, [dir="ltr"] .finale h2 { font-size: 8.4vw; }
 }

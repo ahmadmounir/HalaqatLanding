@@ -17,7 +17,7 @@ export const LOGIN_URL = `${PORTAL_URL}/auth/login`;
  *  that the platform team approves. */
 export const SIGNUP_URL = `${PORTAL_URL}/signup`;
 
-export const LANGUAGES = ["ar", "en", "tr"] as const;
+export const LANGUAGES = ["ar", "en", "tr", "ru", "uz"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /** For visitors whose browser asks for none of our languages, and for `x-default`. */
@@ -31,9 +31,11 @@ export function isLanguage(value: unknown): value is Language {
 }
 
 export const LANGUAGE_INFO: Record<Language, { label: string; short: string; dir: "rtl" | "ltr"; ogLocale: string }> = {
-  ar: { label: "العربية", short: "AR", dir: "rtl", ogLocale: "ar_AR" },
+  ar: { label: "العربية", short: "ع", dir: "rtl", ogLocale: "ar_AR" },
   en: { label: "English", short: "EN", dir: "ltr", ogLocale: "en_US" },
   tr: { label: "Türkçe", short: "TR", dir: "ltr", ogLocale: "tr_TR" },
+  ru: { label: "Русский", short: "RU", dir: "ltr", ogLocale: "ru_RU" },
+  uz: { label: "O‘zbekcha", short: "UZ", dir: "ltr", ogLocale: "uz_UZ" },
 };
 
 /** The pages that exist in every language ("" = the home page). */

@@ -1,4 +1,7 @@
-# Share pictures (`public/og/hafiz-{ar,en,tr}.jpg`)
+# Share pictures (`public/og/hafiz-{ar,en,tr,ru,uz}.jpg`)
+
+**Russian and Uzbek** (2026-12-14) are drawn on their own by `node scripts/share-cards.mjs` (Chrome headless + sharp;
+`BRAND_DIR` = the workspace's `brand` folder): the same layout as `hafiz-en.jpg`, with the texts in that script.
 
 > **Out of date since the 2026-11-09 redesign:** the pictures and `share-card.js` were made from the previous hero
 > (the dashboard mock). The hero is now the mushaf page on the green stage (`components/lp/hero.tsx`); point

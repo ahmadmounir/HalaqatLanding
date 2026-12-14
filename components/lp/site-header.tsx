@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/i18n";
-import { LANGUAGES, LANGUAGE_INFO, LOGIN_URL, SIGNUP_URL, isLanguage, localePath, type Language } from "@/lib/site";
+import { LANGUAGES, LANGUAGE_INFO, LOGIN_URL, SIGNUP_URL, isLanguage, localePath } from "@/lib/site";
 import { Check, Globe } from "@/components/lp/icons";
-
-const SHORT: Record<Language, string> = { ar: "ع", en: "EN", tr: "TR" };
 
 /** The page part after the language ("/privacy"), so a language link keeps the page. */
 export function usePagePart(): string {
@@ -65,7 +63,7 @@ export function SiteHeader() {
                 setLanguage(lang);
               }}
             >
-              {SHORT[lang]}
+              {LANGUAGE_INFO[lang].short}
             </a>
           ))}
         </div>
@@ -80,7 +78,7 @@ export function SiteHeader() {
   );
 }
 
-/** On a phone the three language links do not fit in the bar: one button opens them as a small menu. */
+/** On a phone (and from 1101 to 1279px) the five language links do not fit in the bar: one button opens them as a small menu. */
 function LanguageMenu() {
   const { t, language, setLanguage } = useLanguage();
   const page = usePagePart();

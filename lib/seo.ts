@@ -118,6 +118,7 @@ export function homeStructuredData(language: Language) {
   const organizationId = `${SITE_URL}/#organization`;
   const websiteId = `${SITE_URL}/#website`;
   const phone = `+${WHATSAPP_NUMBER.replace(/\D/g, "")}`;
+  // The languages the team answers in (support and sales), not the site's: Russian / Uzbek only once the owner says so
   const languages = ["Arabic", "English", "Turkish"];
   // Several products share the name «حافظ» (SEO audit 2026-11-15, GEO-01): always with the domain and what it does.
   const names = ["حافظ", "Hafiz", "Hafız", "alhafiz.app"].filter((name) => name !== t.seo.siteName);

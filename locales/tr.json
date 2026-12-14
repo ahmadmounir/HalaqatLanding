@@ -293,7 +293,7 @@
                 },
                 {
                     "question": "Hafız hangi dilleri destekliyor?",
-                    "answer": "Hafız; Arapça, İngilizce ve Türkçe dahil birkaç dili destekler. Herkes uygulamanın dilini kendisi seçer ve otomatik mesajlar, okuyan kişinin dilinde gider."
+                    "answer": "Hafız; Arapça, İngilizce, Türkçe, Rusça ve Özbekçe'yi destekler. Herkes uygulamanın dilini kendisi seçer ve otomatik mesajlar, okuyan kişinin dilinde gider."
                 }
             ]
         },

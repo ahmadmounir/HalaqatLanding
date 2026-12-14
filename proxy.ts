@@ -4,7 +4,7 @@ import { LANGUAGE_COOKIE, localePath, pickLanguage } from "@/lib/site";
 /**
  * An address without a language ("/", and the old "/privacy" / "/terms" links people already shared) opens the
  * same page in the visitor's language: the one they picked in the menu, else their browser's, else English.
- * Every page itself lives under /ar, /en or /tr, so each language has its own address for search engines.
+ * Every page itself lives under /ar, /en, /tr, /ru or /uz, so each language has its own address for search engines.
  */
 export function proxy(request: NextRequest) {
   const language = pickLanguage(request.cookies.get(LANGUAGE_COOKIE)?.value, request.headers.get("accept-language"));

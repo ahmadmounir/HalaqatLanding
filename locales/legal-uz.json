@@ -1,0 +1,114 @@
+{
+  "backToHome": "Bosh sahifaga qaytish",
+  "switchLanguage": "Tilni almashtirish",
+  "privacy": {
+    "title": "Maxfiylik siyosati",
+    "lastUpdatedLabel": "So‘nggi yangilanish",
+    "lastUpdated": "2026-04-28",
+    "aboutTitle": "Maqsad",
+    "aboutText": "Ushbu Maxfiylik siyosati Hafiz platformasidan foydalanganingizda shaxsiy ma’lumotlarni qanday yig‘ishimiz, foydalanishimiz, saqlashimiz va himoya qilishimizni tushuntiradi.",
+    "sections": [
+      {
+        "title": "Ma’lumotlarni yig‘ish",
+        "items": [
+          "Biz siz taqdim etgan shaxsingizni aniqlovchi va aloqa ma’lumotlarini, masalan, ism va elektron pochta manzilini yig‘ishimiz mumkin.",
+          "Biz texnik va foydalanish ma’lumotlarini, jumladan IP manzil, brauzer turi, qurilma ma’lumotlari, tashrif buyurilgan sahifalar va harakatlar jurnallarini yig‘ishimiz mumkin.",
+          "Biz faqat xizmatning ishlashi, xavfsizligi va takomillashtirilishi uchun zarur bo‘lgan ma’lumotlarni yig‘amiz."
+        ]
+      },
+      {
+        "title": "Cookie fayllari",
+        "items": [
+          "Xizmatning ishlashi va xavfsizligini ta’minlash uchun zarur cookie fayllaridan foydalanamiz.",
+          "Foydalanish tendensiyalarini tushunish va samaradorlikni oshirish uchun tahliliy cookie fayllaridan foydalanishimiz mumkin.",
+          "Cookie fayllarini brauzer sozlamalari orqali boshqarishingiz mumkin; ba’zi cookie fayllarini o‘chirib qo‘yish ayrim funksiyalarning ishlashiga ta’sir qilishi mumkin."
+        ]
+      },
+      {
+        "title": "Ma’lumotlardan qanday foydalanamiz",
+        "items": [
+          "Xizmatni taqdim etish va uning ishlashini ta’minlash uchun.",
+          "Mahsulot sifati, ishonchliligi va xavfsizligini oshirish uchun.",
+          "Yordam so‘rovlariga javob berish va xizmatga oid muhim xabarlarni yuborish uchun."
+        ]
+      },
+      {
+        "title": "Uchinchi tomon xizmatlari",
+        "items": [
+          "Xosting, tahlil va aloqa vositalari uchun uchinchi tomon provayderlaridan foydalanishimiz mumkin.",
+          "Ushbu provayderlar ma’lumotlarni o‘zlarining shartlari va maxfiylik siyosatlariga muvofiq qayta ishlaydi.",
+          "Biz oqilona himoya choralari va shartnomaviy kafolatlarga ega provayderlarni tanlaymiz."
+        ]
+      },
+      {
+        "title": "GDPR va KVKK talablariga muvofiqlik",
+        "items": [
+          "Shaxsiy ma’lumotlar GDPR bo‘yicha qonuniy asoslarda va KVKK (6698-sonli Qonun) talablariga muvofiq qayta ishlanadi.",
+          "Foydalanuvchilar tegishli hollarda ma’lumotlardan foydalanish, ularni tuzatish, o‘chirish, qayta ishlashni cheklash, ko‘chirish yoki qayta ishlashga e’tiroz bildirishni so‘rashi mumkin.",
+          "Qayta ishlash rozilikka asoslangan hollarda rozilikni istalgan vaqtda qaytarib olishingiz mumkin."
+        ]
+      },
+      {
+        "title": "Ma’lumotlarni saqlash va xavfsizlik",
+        "items": [
+          "Shaxsiy ma’lumotlarni faqat huquqiy va operatsion maqsadlar uchun zarur bo‘lgan muddat davomida saqlaymiz.",
+          "Ma’lumotlarni ruxsatsiz kirish, yo‘qotish yoki noto‘g‘ri foydalanishdan himoya qilish uchun tashkiliy va texnik choralarni qo‘llaymiz."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Foydalanish shartlari",
+    "lastUpdatedLabel": "So‘nggi yangilanish",
+    "lastUpdated": "2026-04-28",
+    "aboutTitle": "Maqsad",
+    "aboutText": "Ushbu Foydalanish shartlari Hafiz platformasiga kirish va undan foydalanish qoidalari hamda majburiyatlarini belgilaydi.",
+    "sections": [
+      {
+        "title": "Foydalanuvchining majburiyatlari",
+        "items": [
+          "Siz xizmatdan qonuniy, halol va vijdonan foydalanishga rozilik bildirasiz.",
+          "Hisobingiz yoki shakllar orqali yuborilgan ma’lumotlarning to‘g‘riligi uchun siz javobgarsiz.",
+          "Xizmatdan zararli, haqoratli, firibgarlik yoki noqonuniy faoliyat uchun foydalanmasligingiz shart."
+        ]
+      },
+      {
+        "title": "Ruxsat etilgan foydalanish",
+        "items": [
+          "Xizmatga ruxsatsiz kirishga, uni teskari muhandislik qilishga yoki ishini buzishga urinmang.",
+          "Huquqlar, qonunlar yoki jamoat tartibini buzadigan kontentni yuklamang.",
+          "Qoidabuzarlik holatlarida kirish huquqini to‘xtatib qo‘yishimiz yoki bekor qilishimiz mumkin."
+        ]
+      },
+      {
+        "title": "Uchinchi tomon xizmatlari",
+        "items": [
+          "Ba’zi funksiyalar uchinchi tomon integratsiyalari yoki tashqi havolalarga tayanishi mumkin.",
+          "Uchinchi tomon platformalarining mavjudligi yoki siyosatlari uchun javobgar emasmiz.",
+          "Uchinchi tomon xizmatlaridan foydalanishingiz ularning o‘z shartlari bilan tartibga solinadi."
+        ]
+      },
+      {
+        "title": "Maxfiylik va ma’lumotlarni himoya qilish",
+        "items": [
+          "Xizmatdan foydalanish, shuningdek, Maxfiylik siyosatimiz bilan ham tartibga solinadi.",
+          "Ma’lumotlar bilan ishlash tegishli hollarda GDPR va KVKK talablariga muvofiq bo‘lishi uchun mo‘ljallangan."
+        ]
+      },
+      {
+        "title": "Javobgarlik va kafolatdan voz kechish",
+        "items": [
+          "Xizmat «boricha» va «mavjud bo‘lgan holatda» taqdim etiladi.",
+          "Qonun ruxsat bergan eng yuqori darajada, xizmatdan foydalanish natijasida yuzaga keladigan bilvosita yoki oqibatli zararlar uchun javobgar emasmiz."
+        ]
+      },
+      {
+        "title": "Shartlarga o‘zgartirishlar",
+        "items": [
+          "Huquqiy, texnik yoki biznes talablari o‘zgarganda ushbu Shartlarni yangilashimiz mumkin.",
+          "Yangilanishlardan so‘ng xizmatdan foydalanishni davom ettirishingiz qayta ko‘rib chiqilgan Shartlarni qabul qilganingizni bildiradi."
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Hafiz (حافظ · Hafız) — alhafiz.app
 
-> Hafiz is a cloud platform for running Quran memorization (hifz) circles (halaqat) and Quran schools. Teachers grade each recitation on the Mushaf page with a tap on the word, administrators follow every circle and student, parents see their child's memorization and revision, and reminders go out automatically. In Arabic, English and Turkish. Free for up to 20 students.
+> Hafiz is a cloud platform for running Quran memorization (hifz) circles (halaqat) and Quran schools. Teachers grade each recitation on the Mushaf page with a tap on the word, administrators follow every circle and student, parents see their child's memorization and revision, and reminders go out automatically. In Arabic, English, Turkish, Russian and Uzbek. Free for up to 20 students.
 
 Not to be confused with other products named «حافظ» / Hafiz: this one is the Quran school management platform at alhafiz.app.
 
@@ -9,6 +9,8 @@ Not to be confused with other products named «حافظ» / Hafiz: this one is t
 - [Hafiz in Arabic](https://alhafiz.app/ar): منصة إدارة حلقات ومدارس تحفيظ القرآن الكريم
 - [Hafiz in English](https://alhafiz.app/en): Quran school and halaqa management platform
 - [Hafız in Turkish](https://alhafiz.app/tr): Kur'an kursu ve hafızlık takip platformu
+- [Hafiz in Russian](https://alhafiz.app/ru): приложение для заучивания Корана и учёта халак
+- [Hafiz in Uzbek](https://alhafiz.app/uz): Qur’on yodlash va halqalarni boshqarish ilovasi
 - [Privacy policy](https://alhafiz.app/en/privacy)
 - [Terms of service](https://alhafiz.app/en/terms)
 

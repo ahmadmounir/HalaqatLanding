@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { Check } from "@/components/lp/icons";
-import { LANGUAGE_INFO } from "@/lib/site";
+import { LANGUAGES, LANGUAGE_INFO, type Language } from "@/lib/site";
 import { Kicker } from "@/components/lp/kicker";
 
 type Who = "student" | "parent";
 type Kind = "reminder" | "result" | "missed";
 type Gender = "m" | "f";
-type ReaderLang = "ar" | "en" | "tr";
+type ReaderLang = Language;
 
 const KINDS: Record<Who, Kind[]> = { student: ["reminder", "result"], parent: ["result", "missed"] };
 
@@ -57,13 +57,38 @@ const MESSAGES: Record<ReaderLang, {
       missed: { m: "Oğlunuz Yusuf bugünkü derste tilavet etmedi. Tilavetlerini Hafız hesabınızdan takip edebilirsiniz.", f: "Kızınız Meryem bugünkü derste tilavet etmedi. Tilavetlerini Hafız hesabınızdan takip edebilirsiniz." },
     },
   },
+  ru: {
+    from: "Hafiz", org: "Школа «Ан-Нур»", now: "сейчас", dir: "ltr",
+    title: { reminder: "Напоминание о сдаче", result: "Результат сдачи", missed: "Пропущенная сдача" },
+    student: {
+      reminder: { m: "Ассаляму алейкум, Юсуф! Завтра у вас сдача, ин ша Аллах. Заучивание: Ан-Наба 1–16. Повторение: Аль-Мульк.", f: "Ассаляму алейкум, Марьям! Завтра у вас сдача, ин ша Аллах. Заучивание: Ан-Наба 1–16. Повторение: Аль-Мульк." },
+      result: { m: "Молодец, Юсуф! Сегодняшняя сдача: 94 из 100. Заучивание: Ан-Наба 1–16. Повторение: Аль-Мульк.", f: "Молодец, Марьям! Сегодняшняя сдача: 94 из 100. Заучивание: Ан-Наба 1–16. Повторение: Аль-Мульк." },
+    },
+    parent: {
+      result: { m: "Ваш сын Юсуф сегодня завершил сдачу с оценкой 94 из 100. Заучивание: Ан-Наба 1–16. Повторение: Аль-Мульк.", f: "Ваша дочь Марьям сегодня завершила сдачу с оценкой 94 из 100. Заучивание: Ан-Наба 1–16. Повторение: Аль-Мульк." },
+      missed: { m: "Ваш сын Юсуф не сдал на сегодняшнем занятии. Его сдачи можно смотреть в вашем аккаунте Hafiz.", f: "Ваша дочь Марьям не сдала на сегодняшнем занятии. Её сдачи можно смотреть в вашем аккаунте Hafiz." },
+    },
+  },
+  uz: {
+    from: "Hafiz", org: "«Nur» maktabi", now: "hozir", dir: "ltr",
+    title: { reminder: "Yod topshirish eslatmasi", result: "Yod topshirish natijasi", missed: "Qoldirilgan yod topshirish" },
+    student: {
+      reminder: { m: "Assalomu alaykum, Yusuf! Yod topshirishingiz ertaga, inshaalloh. Yodlash: Naba 1–16. Takrorlash: Mulk.", f: "Assalomu alaykum, Maryam! Yod topshirishingiz ertaga, inshaalloh. Yodlash: Naba 1–16. Takrorlash: Mulk." },
+      result: { m: "Barakalla, Yusuf! Bugungi natijangiz: 100 dan 94. Yodlash: Naba 1–16. Takrorlash: Mulk.", f: "Barakalla, Maryam! Bugungi natijangiz: 100 dan 94. Yodlash: Naba 1–16. Takrorlash: Mulk." },
+    },
+    parent: {
+      result: { m: "O‘g‘lingiz Yusuf bugungi yod topshirishni 100 dan 94 baho bilan yakunladi. Yodlash: Naba 1–16. Takrorlash: Mulk.", f: "Qizingiz Maryam bugungi yod topshirishni 100 dan 94 baho bilan yakunladi. Yodlash: Naba 1–16. Takrorlash: Mulk." },
+      missed: { m: "O‘g‘lingiz Yusuf bugungi mashg‘ulotda yod topshirmadi. Uning natijalarini Hafiz hisobingizda kuzatishingiz mumkin.", f: "Qizingiz Maryam bugungi mashg‘ulotda yod topshirmadi. Uning natijalarini Hafiz hisobingizda kuzatishingiz mumkin." },
+    },
+  },
 };
 
-function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string, string?][]; onChange: (v: T) => void }) {
+/** Options: value, text, the text's language, and its full name when the text is a short code («RU»). */
+function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string, string?, string?][]; onChange: (v: T) => void }) {
   return (
     <div className="seg" role="group" aria-label={label}>
-      {options.map(([v, text, lang]) => (
-        <button key={v} type="button" lang={lang} aria-pressed={v === value} onClick={() => onChange(v)}>
+      {options.map(([v, text, lang, name]) => (
+        <button key={v} type="button" lang={lang} title={name} aria-label={name} aria-pressed={v === value} onClick={() => onChange(v)}>
           {text}
         </button>
       ))}
@@ -115,7 +140,7 @@ export function Messages() {
         </div>
         <div className="msg-block" data-rise>
           <h3>{m.lang}</h3>
-          <Seg label={m.lang} value={reader} options={[["ar", "العربية", "ar"], ["en", "English", "en"], ["tr", "Türkçe", "tr"]]} onChange={setReader} />
+          <Seg label={m.lang} value={reader} options={LANGUAGES.map((lang) => [lang, LANGUAGE_INFO[lang].short, lang, LANGUAGE_INFO[lang].label] as [ReaderLang, string, string, string])} onChange={setReader} />
         </div>
         <div className="msg-block" data-rise>
           <h3>{m.channels}</h3>

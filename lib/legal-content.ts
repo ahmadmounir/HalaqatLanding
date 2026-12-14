@@ -1,4 +1,6 @@
 import type { Language } from "@/lib/site";
+import legalRu from "@/locales/legal-ru.json";
+import legalUz from "@/locales/legal-uz.json";
 
 export type LegalDocumentType = "privacy" | "terms";
 
@@ -373,4 +375,6 @@ export const legalContent: Record<Language, LegalLocaleContent> = {
       ],
     },
   },
+  ru: legalRu,
+  uz: legalUz,
 };

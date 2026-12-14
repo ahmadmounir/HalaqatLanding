@@ -15,9 +15,11 @@ const MESSAGES = [
   { lang: "ar", text: "هذه الصفحة غير موجودة." },
   { lang: "en", text: "This page does not exist." },
   { lang: "tr", text: "Bu sayfa bulunamadı." },
+  { lang: "ru", text: "Такой страницы нет." },
+  { lang: "uz", text: "Bu sahifa topilmadi." },
 ] as const;
 
-/** Any address the site does not have (the root layout is per language, so this one stands alone, in all three). */
+/** Any address the site does not have (the root layout is per language, so this one stands alone, in every language). */
 export default function GlobalNotFound() {
   return (
     <html lang="en">

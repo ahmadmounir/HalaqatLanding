@@ -20,7 +20,7 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-/** The language comes from the address (/ar, /en, /tr), so every page is rendered on the server in its language. */
+/** The language comes from the address (/ar, /en, /tr, /ru, /uz), so every page is rendered on the server in its language. */
 export function LanguageProvider({ language, children }: { language: Language; children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();

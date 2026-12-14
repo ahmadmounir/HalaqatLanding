@@ -18,7 +18,7 @@ import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-sans/700.css";
 import "../globals.css";
 
-// Only /ar, /en and /tr exist; any other first segment is a 404 (global-not-found).
+// Only /ar, /en, /tr, /ru and /uz exist; any other first segment is a 404 (global-not-found).
 export const dynamicParams = false;
 
 export function generateStaticParams() {

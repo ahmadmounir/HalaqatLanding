@@ -374,7 +374,7 @@ export function start() {
     const p = url.pathname.replace(/^\/v1/, '');
     res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
     res.setHeader('Access-Control-Allow-Credentials', 'true');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept-Language');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept-Language, X-Time-Zone');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
     if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
     // the role comes from the fake (unsigned) demo token the screenshot browser puts in localStorage
