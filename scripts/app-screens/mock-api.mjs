@@ -1,14 +1,15 @@
 // Fake Hafiz API for the landing page's staff screens (teachers and administrators): made-up demo data only,
-// read-only, on its own port. Never talks to the real backend or database. Usage: node mock-api.mjs [port] [ar|en|tr]
+// read-only, on its own port. Never talks to the real backend or database. Usage: node mock-api.mjs [port] [ar|en|tr|ru|uz]
 // The made-up world is the tutorial films' one: مدرسة النور, the teacher أ. محمد سالم, the student يوسف أحمد…
-// In English / Turkish the same world reads naturally in that language (names.mjs): Al-Noor School / Nur Kur'an Kursu,
-// Ustadh Muhammad Salim / Muhammed Salim Hoca, Yusuf Ahmed…; same numbers, dates, surahs and marked words.
+// In English / Turkish / Russian / Uzbek the same world reads naturally in that language (names.mjs): Al-Noor School /
+// Nur Kur'an Kursu / Школа ан-Нур / Nur Qur’on maktabi, Ustadh Muhammad Salim / Muhammed Salim Hoca / Устаз Мухаммад Салимов /
+// Ustoz Muhammad Salimov, Yusuf Ahmed / Юсуф Саидов / Yusuf Saidov…; same numbers, dates, surahs and marked words.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import os from 'node:os';
-import {NAMES, teacherTitle} from './names.mjs';
+import {NAMES, teacherTitle, lastName} from './names.mjs';
 
 const PORT = Number(process.argv[2] || 5397);
 const LANG = process.argv[3] || process.env.LANG_SCREENS || 'ar';
@@ -19,10 +20,13 @@ const T = (ar, key = ar) => {
   if (v === undefined) console.warn(`no ${LANG} text for ${key}`);
   return v ?? ar;
 };
-/** Made-up phone numbers: +90 500 000 xxxx (ar / tr), +44 7700 900 xxx in English (Ofcom's range for drama). */
-const PHONE = LANG === 'en' ? '+44770090' : '+90500000';
-const COUNTRY = LANG === 'en' ? 'GB' : 'TR';
-const SLUG = LANG === 'tr' ? 'nur' : 'al-noor';
+/** A last name: the family name where the language writes one (Russian, Uzbek), else the name as T gives it. */
+const LN = (ar, gender) => lastName(LANG, ar, gender) ?? T(ar);
+/** Made-up phone numbers: +90 500 000 xxxx (ar / tr), +44 7700 900 xxx in English (Ofcom's range for drama),
+ * +7 900 000 xxxx in Russian, +998 90 000 xxxx in Uzbek. */
+const PHONE = {en: '+44770090', ru: '+7900000', uz: '+99890000'}[LANG] ?? '+90500000';
+const COUNTRY = {en: 'GB', ru: 'RU', uz: 'UZ'}[LANG] ?? 'TR';
+const SLUG = {tr: 'nur', ru: 'an-nur', uz: 'nur'}[LANG] ?? 'al-noor';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HAFIZ = process.env.HAFIZ_ROOT || 'D:/Ahmad/Work/Hafiz';
 const PAGES = `${HAFIZ}/HalaqatUI/public/mushaf/pages`;
@@ -58,7 +62,8 @@ const resx = (lang) => {
   }
   return out;
 };
-const RES = {ar: resx('ar'), en: resx('en'), tr: resx('tr')};
+const AUTO_LANGS = ['ar', 'en', 'tr', 'ru', 'uz'];
+const RES = Object.fromEntries(AUTO_LANGS.map((l) => [l, resx(l)]));
 
 /* ------------------------------------------------------------------ people */
 const TENANT = T('مدرسة النور');
@@ -66,17 +71,17 @@ const SEASON = T('الفصل الأول 2026');
 let ROLE = 'Admin';
 const settings = {enableSmartMushaf: true, allowTeachersManageStudents: true, allowStudentsViewGroupMembers: true, enableStudentSubscriptions: false};
 const PROFILES = {
-  Admin: {userId: 'adm-abdullah', role: 'Admin', firstName: T('عبد الله'), lastName: T('حسن'), email: 'admin@example.com', emailVerified: true,
+  Admin: {userId: 'adm-abdullah', role: 'Admin', firstName: T('عبد الله'), lastName: LN('حسن', 'Male'), email: 'admin@example.com', emailVerified: true,
     phone: `${PHONE}0010`, gender: 'Male', hasTelegram: true, notificationChannels: ['telegram', 'webpush'], advisorId: null,
     tenantId: 'demo', tenantName: TENANT, tenantCountryCode: COUNTRY, tenantSettings: settings},
-  Teacher: {userId: 'tch-mohammad', role: 'Teacher', firstName: T('محمد'), lastName: T('سالم'), email: 'mohammad.salem@example.com', emailVerified: true,
+  Teacher: {userId: 'tch-mohammad', role: 'Teacher', firstName: T('محمد'), lastName: LN('سالم', 'Male'), email: 'mohammad.salem@example.com', emailVerified: true,
     phone: `${PHONE}0003`, gender: 'Male', hasTelegram: true, notificationChannels: ['telegram', 'webpush'], advisorId: null,
     tenantId: 'demo', tenantName: TENANT, tenantCountryCode: COUNTRY, tenantSettings: settings},
 };
 
 const TEACHERS = [
-  ['tch-mohammad', T('محمد'), T('سالم'), 'Male'], ['tch-fatima', T('فاطمة'), T('علي'), 'Female'], ['tch-khaled', T('خالد'), T('العمر'), 'Male'],
-  ['tch-aisha', T('عائشة'), T('حسن'), 'Female'], ['tch-abdulrahman', T('عبد الرحمن'), T('يوسف'), 'Male'], ['tch-sumayya', T('سمية'), T('خالد'), 'Female'],
+  ['tch-mohammad', T('محمد'), LN('سالم', 'Male'), 'Male'], ['tch-fatima', T('فاطمة'), LN('علي', 'Female'), 'Female'], ['tch-khaled', T('خالد'), LN('العمر', 'Male'), 'Male'],
+  ['tch-aisha', T('عائشة'), LN('حسن', 'Female'), 'Female'], ['tch-abdulrahman', T('عبد الرحمن'), LN('يوسف', 'Male'), 'Male'], ['tch-sumayya', T('سمية'), LN('خالد', 'Female'), 'Female'],
 ];
 const tName = (id) => {
   const t = TEACHERS.find((x) => x[0] === id);
@@ -100,24 +105,24 @@ const labelName = (id) => LABELS.find((l) => l.id === id)?.name ?? null;
 
 // Students: [id, first, last, gender, group, avg score, pages, absences, completed today?]
 const STUDENTS_RAW = [
-  ['stu-yusuf', T('يوسف'), T('أحمد'), 'Male', 'grp-fajr', 96.4, 34, 1, false],
-  ['stu-omar', T('عمر'), T('خالد'), 'Male', 'grp-fajr', 98.2, 41, 0, true],
-  ['stu-salman', T('سلمان'), T('علي'), 'Male', 'grp-fajr', 94.8, 27, 2, true],
-  ['stu-zaid', T('زيد'), T('محمود'), 'Male', 'grp-fajr', 93.1, 22, 1, false],
-  ['stu-anas', T('أنس'), T('سعيد'), 'Male', 'grp-fajr', 97.0, 36, 0, true],
-  ['stu-hamza', T('حمزة'), T('يوسف'), 'Male', 'grp-fajr', 95.5, 30, 1, true],
-  ['stu-bilal', T('بلال'), T('عمر'), 'Male', 'grp-fajr', 89.6, 15, 4, false],
-  ['stu-ibrahim', T('إبراهيم'), T('سامر'), 'Male', 'grp-fajr', 91.9, 19, 2, true],
-  ['stu-maryam', T('مريم'), T('أحمد'), 'Female', 'grp-noor', 98.1, 21, 0, true],
-  ['stu-sara', T('سارة'), T('محمود'), 'Female', 'grp-noor', 97.6, 29, 0, true],
-  ['stu-layan', T('ليان'), T('عمر'), 'Female', 'grp-noor', 96.9, 24, 1, true],
-  ['stu-huda', T('هدى'), T('سليم'), 'Female', 'grp-tibyan', 95.2, 18, 1, true],
-  ['stu-ruqayya', T('رقية'), T('حسن'), 'Female', 'grp-tibyan', 97.3, 33, 0, true],
-  ['stu-abdullah', T('عبد الله'), T('ماهر'), 'Male', 'grp-itqan', 97.8, 52, 0, true],
-  ['stu-khalid', T('خالد'), T('وليد'), 'Male', 'grp-itqan', 94.1, 38, 1, true],
-  ['stu-mustafa', T('مصطفى'), T('رامي'), 'Male', 'grp-huda', 92.4, 20, 3, false],
-  ['stu-ahmad', T('أحمد'), T('ياسر'), 'Male', 'grp-huda', 88.7, 12, 5, false],
-  ['stu-jana', T('جنى'), T('فادي'), 'Female', 'grp-bayan', 96.0, 26, 1, true],
+  ['stu-yusuf', T('يوسف'), LN('أحمد', 'Male'), 'Male', 'grp-fajr', 96.4, 34, 1, false],
+  ['stu-omar', T('عمر'), LN('خالد', 'Male'), 'Male', 'grp-fajr', 98.2, 41, 0, true],
+  ['stu-salman', T('سلمان'), LN('علي', 'Male'), 'Male', 'grp-fajr', 94.8, 27, 2, true],
+  ['stu-zaid', T('زيد'), LN('محمود', 'Male'), 'Male', 'grp-fajr', 93.1, 22, 1, false],
+  ['stu-anas', T('أنس'), LN('سعيد', 'Male'), 'Male', 'grp-fajr', 97.0, 36, 0, true],
+  ['stu-hamza', T('حمزة'), LN('يوسف', 'Male'), 'Male', 'grp-fajr', 95.5, 30, 1, true],
+  ['stu-bilal', T('بلال'), LN('عمر', 'Male'), 'Male', 'grp-fajr', 89.6, 15, 4, false],
+  ['stu-ibrahim', T('إبراهيم'), LN('سامر', 'Male'), 'Male', 'grp-fajr', 91.9, 19, 2, true],
+  ['stu-maryam', T('مريم'), LN('أحمد', 'Female'), 'Female', 'grp-noor', 98.1, 21, 0, true],
+  ['stu-sara', T('سارة'), LN('محمود', 'Female'), 'Female', 'grp-noor', 97.6, 29, 0, true],
+  ['stu-layan', T('ليان'), LN('عمر', 'Female'), 'Female', 'grp-noor', 96.9, 24, 1, true],
+  ['stu-huda', T('هدى'), LN('سليم', 'Female'), 'Female', 'grp-tibyan', 95.2, 18, 1, true],
+  ['stu-ruqayya', T('رقية'), LN('حسن', 'Female'), 'Female', 'grp-tibyan', 97.3, 33, 0, true],
+  ['stu-abdullah', T('عبد الله'), LN('ماهر', 'Male'), 'Male', 'grp-itqan', 97.8, 52, 0, true],
+  ['stu-khalid', T('خالد'), LN('وليد', 'Male'), 'Male', 'grp-itqan', 94.1, 38, 1, true],
+  ['stu-mustafa', T('مصطفى'), LN('رامي', 'Male'), 'Male', 'grp-huda', 92.4, 20, 3, false],
+  ['stu-ahmad', T('أحمد'), LN('ياسر', 'Male'), 'Male', 'grp-huda', 88.7, 12, 5, false],
+  ['stu-jana', T('جنى'), LN('فادي', 'Female'), 'Female', 'grp-bayan', 96.0, 26, 1, true],
 ];
 const groupOf = (id) => GROUPS_RAW.find((g) => g[0] === id);
 const STUDENTS = STUDENTS_RAW.map(([id, first, last, gender, grp, score, pages, abs, done]) => ({id, first, last, gender, grp, score, pages, abs, done, name: `${first} ${last}`}));
@@ -219,8 +224,8 @@ const JOIN_FORM = {
   ],
 };
 const JOIN_REQ = [
-  ['jr-1', T('عبد الرحمن'), T('فؤاد'), 'Male', 2, 'pending'], ['jr-2', T('نور'), T('سامي'), 'Female', 5, 'pending'], ['jr-3', T('ياسين'), T('مازن'), 'Male', 20, 'pending'],
-  ['jr-4', T('تسنيم'), T('وائل'), 'Female', 27, 'pending'], ['jr-5', T('معاذ'), T('عادل'), 'Male', 46, 'accepted'], ['jr-6', T('شهد'), T('نبيل'), 'Female', 70, 'accepted'],
+  ['jr-1', T('عبد الرحمن'), LN('فؤاد', 'Male'), 'Male', 2, 'pending'], ['jr-2', T('نور'), LN('سامي', 'Female'), 'Female', 5, 'pending'], ['jr-3', T('ياسين'), LN('مازن', 'Male'), 'Male', 20, 'pending'],
+  ['jr-4', T('تسنيم'), LN('وائل', 'Female'), 'Female', 27, 'pending'], ['jr-5', T('معاذ'), LN('عادل', 'Male'), 'Male', 46, 'accepted'], ['jr-6', T('شهد'), LN('نبيل', 'Female'), 'Female', 70, 'accepted'],
 ].map(([id, firstName, lastName, gender, h, status], i) => ({id, status, firstName, lastName, email: `${id}@example.com`, phone: `${PHONE}010${i}`, gender,
   submittedAt: hoursAgo(h), reviewedAt: status === 'pending' ? null : hoursAgo(h - 3), groupId: status === 'pending' ? null : 'grp-fajr', groupName: status === 'pending' ? null : T('حلقة الفجر')}));
 const joinDetails = (r) => ({...r, preferredLanguage: LANG, studentId: null, rejectionReason: null, reviewedByName: null,
@@ -246,7 +251,7 @@ const KINDS = [
 const AUTO = {
   enabledForOrganization: true, sendHour: 19,
   items: KINDS.map(([kind, audience, subscribersOnly, key, variables, byChildGender]) => {
-    const texts = Object.fromEntries(['ar', 'en', 'tr'].map((l) => [l, {male: RES[l][key]?.male ?? '', female: RES[l][key]?.female ?? ''}]));
+    const texts = Object.fromEntries(AUTO_LANGS.map((l) => [l, {male: RES[l][key]?.male ?? '', female: RES[l][key]?.female ?? ''}]));
     return {kind, audience, byChildGender: !!byChildGender, subscribersOnly, isEnabled: kind !== 'goal_behind', variables, texts, defaults: texts, updatedAt: null};
   }),
 };

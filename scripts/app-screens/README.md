@@ -1,7 +1,7 @@
 # The app's screens on the landing page
 
 The page shows real screens of the app (HalaqatUI), **in the visitor's language**: Arabic pictures in `public/lp/`,
-English and Turkish ones with the same file names in `public/lp/en/` and `public/lp/tr/`. `lib/screens.ts`
+English, Turkish, Russian and Uzbek ones with the same file names in `public/lp/en/`, `tr/`, `ru/` and `uz/`. `lib/screens.ts`
 (`screen(name, language)`) gives each component the file and its size (`staff.tsx`, `apps.tsx`, `admin.tsx`, and the
 JSON-LD screenshots in `lib/seo.ts`); a new picture or a new height goes there.
 
@@ -13,27 +13,32 @@ JSON-LD screenshots in `lib/seo.ts`); a new picture or a new height goes there.
 All are captured against a **fake API with made-up data**. Never point this at the real backend or use real people's
 data. The made-up world is the tutorial films' one, and reads naturally in each language:
 
-| | Arabic | English | Turkish |
-|---|---|---|---|
-| organization | مدرسة النور | Al-Noor School | Nur Kur'an Kursu |
-| teacher | أ. محمد سالم | Ustadh Muhammad Salim | Muhammed Salim Hoca |
-| student / parent | يوسف أحمد / أحمد سعيد | Yusuf Ahmed / Ahmed Saeed | Yusuf Ahmed / Ahmed Said |
-| halaqa | حلقة الفجر | Al-Fajr Halaqa | Fecr Halkası |
+| | Arabic | English | Turkish | Russian | Uzbek |
+|---|---|---|---|---|---|
+| organization | مدرسة النور | Al-Noor School | Nur Kur'an Kursu | Школа ан-Нур | Nur Qur’on maktabi |
+| teacher | أ. محمد سالم | Ustadh Muhammad Salim | Muhammed Salim Hoca | Устаз Мухаммад Салимов | Ustoz Muhammad Salimov |
+| student / parent | يوسف أحمد / أحمد سعيد | Yusuf Ahmed / Ahmed Saeed | Yusuf Ahmed / Ahmed Said | Юсуф Саидов / Ахмед Саидов | Yusuf Saidov / Ahmad Saidov |
+| halaqa | حلقة الفجر | Al-Fajr Halaqa | Fecr Halkası | Халака аль-Фаджр | Fajr halqasi |
+
+Russian and Uzbek people carry family names, as a school there would (`surnames` in `names.mjs`; a woman's ends in
+-а / -a). Uzbek is Latin script with ‘ (U+2018) and ’ (U+2019), never Cyrillic. Phones: +7 900 000 xxxx (RU flag) and
++998 90 000 xxxx (UZ flag).
 
 The Quran text stays Arabic in every language. `mushaf-582-*` (the hero's Quran page) is not an app screen and has
 one version for all languages.
 
 ## The fake APIs (read-only, port 5397)
 
-- Staff screens and the desktop ones: `node mock-api.mjs 5397 <ar|en|tr>`. The Arabic texts are written in
-  `mock-api.mjs`; the English and Turkish ones are in `names.mjs`, keyed by the Arabic (a missing key prints
+- Staff screens and the desktop ones: `node mock-api.mjs 5397 <ar|en|tr|ru|uz>`. The Arabic texts are written in
+  `mock-api.mjs`; the other languages' are in `names.mjs`, keyed by the Arabic (a missing key prints
   `no en text for …` and stays Arabic). The role (Teacher / Admin) comes from the unsigned demo token the capture
   browser puts in localStorage. It reads the mushaf pages from `HalaqatUI/public/mushaf/pages` and the default wording
   of the automatic messages from `HalaqatBackend/Resources/SharedResource*.resx`. Dates follow the day of the capture
   (the halaqa meets on Sunday, Tuesday and Thursday).
 - Student and parent screens: Arabic from `HafizTutorialVideo/learners/capture` (`mock-api.mjs`, the film's tool);
   English and Turkish from `learners/mock-api-en.mjs` / `learners/mock-api-tr.mjs` here (the films' English and
-  Turkish mocks with the landing's names above). This world lives on **2026-11-09 18:30 Istanbul** (next recitation
+  Turkish mocks with the landing's names above); Russian and Uzbek from `learners/mock-api-ru.mjs` / `mock-api-uz.mjs`
+  (made from the English one with the same numbers). This world lives on **2026-11-09 18:30 Istanbul** (next recitation
   "tomorrow", Tuesday 10 Nov), so these captures fix the browser's clock (`CLOCK`).
 
 ## The app on a test port
@@ -70,6 +75,15 @@ In a folder with `npm i puppeteer-core@24`, copy `shoot.mjs` there (Chrome at
 | desktop, any language | `mock-api.mjs 5397 <lang>` | `LANG_SCREENS=<lang> node shoot.mjs <here>/jobs-desktop.json out-<lang>` |
 | students / parents, English | `learners/mock-api-en.mjs 5397` | `LANG_SCREENS=en CLOCK=2026-11-09T15:30:00Z TZONE=Europe/London node shoot.mjs <here>/learners/jobs.en.json out-en` |
 | students / parents, Turkish | `learners/mock-api-tr.mjs 5397` | `LANG_SCREENS=tr CLOCK=2026-11-09T15:30:00Z node shoot.mjs <here>/learners/jobs.tr.json out-tr` |
+| staff, Russian / Uzbek | `mock-api.mjs 5397 ru` / `uz` | `LANG_SCREENS=ru node shoot.mjs <here>/jobs.ru.json out-ru` (`uz`: `jobs.uz.json`) |
+| students / parents, Russian | `learners/mock-api-ru.mjs 5397` | `LANG_SCREENS=ru CLOCK=2026-11-09T15:30:00Z TZONE=Europe/Moscow node shoot.mjs <here>/learners/jobs.ru.json out-ru` |
+| students / parents, Uzbek | `learners/mock-api-uz.mjs 5397` | `LANG_SCREENS=uz CLOCK=2026-11-09T15:30:00Z TZONE=Asia/Tashkent node shoot.mjs <here>/learners/jobs.uz.json out-uz` |
+
+**The statistics page changed on 2026-12-14** (one page, no tabs, no goals; the season summary is
+`?tab=recap&season=` with a landscape progress certificate). The Russian and Uzbek pictures were shot after it: their
+`student-goals` is the top of that page (390×844, not the whole page: the frame shows only the top) and their
+`student-certificate` is the certificate sheet at the frame's own 390×722. The Arabic, English and Turkish ones still show
+the old goals tab and report card, and the caption «أهدافه» / "Goals" is the old one in every language.
 
 The jobs differ by language only where a step finds something by its text (the surah picker's placeholder and
 "68. Al-Qalam", the statistics tabs, "Listen", "Share the ayah"…). Staff phone screens are 390×722 CSS px at DPR 2 (the
