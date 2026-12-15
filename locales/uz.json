@@ -21,11 +21,14 @@
             "grade": "Baholash",
             "messages": "Xabarlar",
             "staff": "Ustoz va ma’muriyat",
+            "booking": "Navbat",
             "apps": "O‘quvchi va ota-ona",
             "pricing": "Narxlar",
             "login": "Kirish",
             "start": "Bepul boshlash",
-            "language": "Til"
+            "language": "Til",
+            "menu": "Menyu",
+            "close": "Menyuni yopish"
         },
         "hero": {
             "kicker": "Qur’on maktabi va halqalarni boshqarish platformasi",
@@ -125,6 +128,97 @@
                     "alt": "Xabarlar jurnali: bildirishnomalarni kim oladi, Telegram va brauzer bildirishnomasi orqali yuborilgan xabarlar"
                 }
             ]
+        },
+        "booking": {
+            "kicker": "O‘quvchi va ustozlar uchun yod topshirish navbati",
+            "title": "Har bir yod topshirish o‘z vaqtida",
+            "lead": "Kutish yo‘q: o‘quvchi ilovada ustozi bilan navbat oladi, ikkalasiga ham vaqtidan oldin eslatma keladi.",
+            "tap": "Vaqtni tanlang, navbat oling va ustozga nima borishini ko‘ring.",
+            "stepsAria": "Navbat olish qanday ishlaydi",
+            "steps": [
+                {
+                    "name": "Ustoz vaqtlarini belgilaydi",
+                    "text": "Har hafta; dam olish kuni bir bosishda."
+                },
+                {
+                    "name": "O‘quvchi navbat oladi",
+                    "text": "Yod topshirish kunida; davomiyligi sahifalardan hisoblanadi."
+                },
+                {
+                    "name": "Ikkalasiga eslatma",
+                    "text": "Ustozga darhol, ikkalasiga vaqtidan oldin."
+                },
+                {
+                    "name": "Davomat o‘zi belgilanadi",
+                    "text": "Baholashda; kelmaganlar haqida ma’muriyat xabar topadi."
+                }
+            ],
+            "facts": [
+                "Har kim vaqtni o‘z soati bo‘yicha ko‘radi",
+                "Bir bosishda WhatsApp",
+                "Barcha tariflarda"
+            ],
+            "demo": {
+                "aria": "Navbat olib ko‘ring: o‘quvchi va ustoz ekrani",
+                "student": "Yusuf Ahmad",
+                "next": "Keyingi yod topshirish",
+                "day": "Seshanba",
+                "dayText": "seshanba",
+                "parts": [
+                    {
+                        "kind": "Yodlash",
+                        "what": "Al-Hoqqa surasi"
+                    },
+                    {
+                        "kind": "Takrorlash",
+                        "what": "Al-Mulk surasi"
+                    }
+                ],
+                "pages": "3 sahifa",
+                "sheetTitle": "Navbat olish",
+                "minutes": "{n} daq.",
+                "pick": "Vaqtni tanlang",
+                "bookAt": "Navbat olish: {time}",
+                "yourTime": "Navbatingiz {time}",
+                "with": "{name} bilan",
+                "change": "O‘zgartirish",
+                "again": "Qaytadan boshlash",
+                "whatsapp": "WhatsApp",
+                "teachers": [
+                    {
+                        "name": "Muhammad Salim",
+                        "students": [
+                            "Umar Xolid",
+                            "Zayd Mahmud",
+                            "Anas Said"
+                        ]
+                    },
+                    {
+                        "name": "Xolid Yusuf",
+                        "students": [
+                            "Hamza Ali",
+                            "Bilol Sami"
+                        ]
+                    }
+                ],
+                "today": "Bugungi navbatlar",
+                "hours": "Vaqtlari {from} – {to}",
+                "isNew": "Yangi",
+                "held": "Keldi",
+                "heldNote": "Davomat baholashda belgilandi.",
+                "now": "hozir",
+                "newTitle": "Yangi navbat",
+                "newText": "{student} siz bilan yod topshirish uchun navbat oldi: {day}, soat {time} ({n} daqiqa).",
+                "soonTitle": "Navbat yaqinlashmoqda",
+                "soonText": "{student} bilan yod topshirish vaqtingiz yaqinlashmoqda: {day}, soat {time} ({n} daqiqa).",
+                "soonStudentTitle": "Navbatingiz yaqinlashmoqda",
+                "soonStudentText": "{teacher} bilan yod topshirish vaqtingiz yaqinlashmoqda: {day}, soat {time} ({n} daqiqa).",
+                "clock": {
+                    "h12": false,
+                    "am": "{t}",
+                    "pm": "{t}"
+                }
+            }
         },
         "admin": {
             "kicker": "Qur’on maktabini boshqarish paneli",
@@ -256,6 +350,7 @@
                 "Mushafda baholash",
                 "Statistika va eksport",
                 "Avtomatik eslatmalar",
+                "Yod topshirish navbati",
                 "O‘quvchi va ota-ona ilovasi",
                 "Ko‘p tilli",
                 "Tashkilotingiz uchun alohida maydon"
@@ -282,6 +377,10 @@
                 {
                     "question": "Ota-onalar farzandlarini kuzata oladimi?",
                     "answer": "Ha. Ota-onalarning Hafizda o‘z hisobi bor: unda ular farzandlarining yod topshirishlari va natijalarini ko‘radi, har bir yod topshirish natijasini avtomatik oladi va ilovadan halqa nazoratchisiga xabar yoza oladi."
+                },
+                {
+                    "question": "O‘quvchi yod topshirish navbatini qanday oladi?",
+                    "answer": "Har bir ustoz Hafizda haftalik vaqtlarini belgilaydi, o‘quvchi esa yod topshirish kunida ilovada ustozlaridan biri bilan navbat oladi; davomiyligi sahifalar soniga qarab hisoblanadi. Ustozga darhol xabar boradi, ikkalasiga ham vaqtidan oldin eslatma keladi, davomat esa baholashda belgilanadi. Navbat olish barcha tariflarda bor va tashkilot sozlamalarida yoqiladi."
                 },
                 {
                     "question": "Mushaf internetsiz ishlaydimi?",
@@ -328,7 +427,9 @@
             "rights": "Barcha huquqlar himoyalangan.",
             "whatsapp": "WhatsApp",
             "email": "Email",
-            "instagram": "Instagram"
-        }
+            "instagram": "Instagram",
+            "youtube": "YouTube"
+        },
+        "toTop": "Yuqoriga"
     }
 }

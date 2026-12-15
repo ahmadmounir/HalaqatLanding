@@ -18,6 +18,7 @@ Not to be confused with other products named «حافظ» / Hafiz: this one is t
 
 - Grading on the Mushaf page: reminder (−1), minor mistake (−2) or mistake (−4) on the word itself; the score is out of 100 and 80 passes.
 - The Mushaf is the Madinah Mushaf (1421 AH print) in the King Fahd Complex script; it works offline once downloaded, with eight reciters to listen to.
+- Recitation booking: teachers set their weekly hours; on the recitation day a student books one time with a teacher of their halaqa, and its length follows the number of pages. The teacher is told at once, both get a reminder 15 minutes before, grading marks the time as held, and absences reach the administrators. Everyone sees times on their own clock, and a teacher's day off frees that day's times and tells the students.
 - Automatic messages to students and parents: always inside the app, and optionally by browser notifications or Telegram, in the reader's own language.
 - One dashboard for administrators: students, teachers, halaqat, statistics, seasons whose results are kept, rankings, export to Excel.
 - A phone app for students and parents, installed from the browser (PWA).
@@ -35,3 +36,4 @@ Not to be confused with other products named «حافظ» / Hafiz: this one is t
 - WhatsApp: https://wa.me/905389153020
 - Email: platformhafiz@gmail.com
 - Instagram: https://www.instagram.com/alhafiz.app
+- YouTube (tutorial videos): https://www.youtube.com/@HafizPlatform1

@@ -68,6 +68,19 @@ export const Palette = (p: IconProps) => (
 export const Bell = (p: IconProps) => (
   <svg {...base} {...p}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
 );
+// The booking section, the back-to-top button and the footer (lucide shapes: calendar-clock, clock, arrow-up, youtube)
+export const CalendarClock = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5M16 2v4M8 2v4M3 10h5" /><circle cx="16" cy="16" r="6" /><path d="M16 14v2.2l1.6 1" /></svg>
+);
+export const Clock = (p: IconProps) => (
+  <svg {...base} {...p}><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+);
+export const ArrowUp = (p: IconProps) => (
+  <svg {...base} strokeWidth={2.4} {...p}><path d="m5 12 7-7 7 7M12 19V5" /></svg>
+);
+export const YouTube = (p: IconProps) => (
+  <svg {...base} strokeWidth={1.9} {...p}><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></svg>
+);
 
 const BARS = [
   { x: 0, y: 18, h: 154, ring: 4 },

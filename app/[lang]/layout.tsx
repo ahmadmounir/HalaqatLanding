@@ -16,6 +16,8 @@ import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-sans/700.css";
+// Smooth scrolling (components/lp/smooth-scroll.tsx): the library's few rules, before ours
+import "lenis/dist/lenis.css";
 import "../globals.css";
 
 // Only /ar, /en, /tr, /ru and /uz exist; any other first segment is a 404 (global-not-found).

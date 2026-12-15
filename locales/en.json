@@ -5,7 +5,7 @@
     "seo": {
         "siteName": "Hafiz",
         "title": "Hafiz — Quran school and halaqa management platform",
-        "description": "Record every recitation, grade it on the Mushaf page, follow each student's hifz and revision, and send reminders automatically. Free up to 20 students.",
+        "description": "Grade every recitation on the Mushaf page, let students book recitation times, follow each one's hifz and revision, and send reminders. Free up to 20 students.",
         "shareTitle": "Hafiz — every recitation, every student, in one place",
         "shareDescription": "Quran school and halaqa management: recitations, grading on the Mushaf, statistics and automatic reminders. Free for up to 20 students.",
         "imageAlt": "Hafiz: a Quran school's dashboard and a reminder sent to a student",
@@ -21,11 +21,14 @@
             "grade": "Grading",
             "messages": "Messages",
             "staff": "Admins & teachers",
+            "booking": "Booking",
             "apps": "Students & parents",
             "pricing": "Pricing",
             "login": "Log in",
             "start": "Start free",
-            "language": "Language"
+            "language": "Language",
+            "menu": "Menu",
+            "close": "Close menu"
         },
         "hero": {
             "kicker": "Quran school and halaqa management platform",
@@ -125,6 +128,97 @@
                     "alt": "The message log: who gets notifications, and messages sent by Telegram and browser notification"
                 }
             ]
+        },
+        "booking": {
+            "kicker": "Recitation booking for students and teachers",
+            "title": "A time for every recitation",
+            "lead": "No more waiting: the student books a time with the teacher in the app, and both are reminded before it starts.",
+            "tap": "Pick a time, book it, and see what the teacher gets.",
+            "stepsAria": "How booking works",
+            "steps": [
+                {
+                    "name": "The teacher sets the hours",
+                    "text": "Every week; a day off in one tap."
+                },
+                {
+                    "name": "The student books a time",
+                    "text": "On the recitation day; the length comes from the pages."
+                },
+                {
+                    "name": "Both are reminded",
+                    "text": "The teacher the moment it is booked, both before it starts."
+                },
+                {
+                    "name": "Attendance records itself",
+                    "text": "When the recitation is graded; absences reach the admins."
+                }
+            ],
+            "facts": [
+                "Everyone sees the time on their own clock",
+                "WhatsApp in one tap",
+                "In every plan"
+            ],
+            "demo": {
+                "aria": "Try booking a time: the student's screen and the teacher's",
+                "student": "Yusuf Ahmed",
+                "next": "Next recitation",
+                "day": "Tuesday",
+                "dayText": "Tuesday",
+                "parts": [
+                    {
+                        "kind": "Memorization",
+                        "what": "Al-Haqqah"
+                    },
+                    {
+                        "kind": "Review",
+                        "what": "Al-Mulk"
+                    }
+                ],
+                "pages": "3 pages",
+                "sheetTitle": "Book a time",
+                "minutes": "{n} min",
+                "pick": "Pick a time",
+                "bookAt": "Book {time}",
+                "yourTime": "Your time {time}",
+                "with": "with {name}",
+                "change": "Change",
+                "again": "Start again",
+                "whatsapp": "WhatsApp",
+                "teachers": [
+                    {
+                        "name": "Mohammed Salem",
+                        "students": [
+                            "Omar Khalid",
+                            "Zaid Mahmoud",
+                            "Anas Saeed"
+                        ]
+                    },
+                    {
+                        "name": "Khalid Yusuf",
+                        "students": [
+                            "Hamza Ali",
+                            "Bilal Sami"
+                        ]
+                    }
+                ],
+                "today": "Today's times",
+                "hours": "Hours {from} – {to}",
+                "isNew": "New",
+                "held": "Came",
+                "heldNote": "Attendance marked when graded.",
+                "now": "now",
+                "newTitle": "New booking",
+                "newText": "{student} booked a recitation time with you: {day} at {time} ({n} minutes).",
+                "soonTitle": "A time is coming up",
+                "soonText": "{student}'s recitation time with you is coming up: {day} at {time} ({n} minutes).",
+                "soonStudentTitle": "Your time is coming up",
+                "soonStudentText": "Your recitation time with {teacher} is coming up: {day} at {time} ({n} minutes).",
+                "clock": {
+                    "h12": true,
+                    "am": "{t} AM",
+                    "pm": "{t} PM"
+                }
+            }
         },
         "admin": {
             "kicker": "Quran school management dashboard",
@@ -256,6 +350,7 @@
                 "Grading on the Mushaf",
                 "Statistics and export",
                 "Automatic reminders",
+                "Recitation booking",
                 "Student and parent app",
                 "Multi-language",
                 "A private space for your organization"
@@ -282,6 +377,10 @@
                 {
                     "question": "Can parents follow their children?",
                     "answer": "Yes. Parents have their own Hafiz account where they see their children's recitations and results, get the result of each recitation automatically, and can message the halaqa's supervisor from the app."
+                },
+                {
+                    "question": "How do students book a recitation time?",
+                    "answer": "Each teacher sets weekly hours in Hafiz, and on the recitation day the student books a time in the app with one of their teachers; its length comes from the number of pages. The teacher is told at once, both are reminded before it starts, and attendance is recorded when the recitation is graded. Booking is in every plan and is switched on in the organization's settings."
                 },
                 {
                     "question": "Does the Mushaf work offline?",
@@ -328,7 +427,9 @@
             "rights": "All rights reserved.",
             "whatsapp": "WhatsApp",
             "email": "Email",
-            "instagram": "Instagram"
-        }
+            "instagram": "Instagram",
+            "youtube": "YouTube"
+        },
+        "toTop": "Back to top"
     }
 }

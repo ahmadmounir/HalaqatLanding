@@ -1,10 +1,10 @@
 "use client";
 
 import { useLanguage } from "@/lib/i18n";
-import { CONTACT_EMAIL, INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/lib/contact";
+import { CONTACT_EMAIL, INSTAGRAM_URL, WHATSAPP_NUMBER, YOUTUBE_URL } from "@/lib/contact";
 import { LANGUAGES, LANGUAGE_INFO, LOGIN_URL, SIGNUP_URL, localePath } from "@/lib/site";
 import { usePagePart } from "@/components/lp/site-header";
-import { Instagram, Mail, WhatsApp } from "@/components/lp/icons";
+import { Instagram, Mail, WhatsApp, YouTube } from "@/components/lp/icons";
 
 /** The close of every page: the logo on deep green, how to reach us, and the links. */
 export function SiteFooter() {
@@ -17,6 +17,7 @@ export function SiteFooter() {
     { label: f.whatsapp, href: `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}`, Icon: WhatsApp, external: true },
     { label: f.email, href: `mailto:${CONTACT_EMAIL}`, Icon: Mail, external: false },
     { label: f.instagram, href: INSTAGRAM_URL, Icon: Instagram, external: true },
+    { label: f.youtube, href: YOUTUBE_URL, Icon: YouTube, external: true },
   ];
 
   return (
@@ -41,6 +42,7 @@ export function SiteFooter() {
             <li><a href={`${href()}#grade`}>{nav.grade}</a></li>
             <li><a href={`${href()}#messages`}>{nav.messages}</a></li>
             <li><a href={`${href()}#staff`}>{nav.staff}</a></li>
+            <li><a href={`${href()}#booking`}>{nav.booking}</a></li>
             <li><a href={`${href()}#pricing`}>{nav.pricing}</a></li>
           </ul>
         </nav>

@@ -21,11 +21,14 @@
             "grade": "Değerlendirme",
             "messages": "Mesajlar",
             "staff": "Yönetim ve öğretmenler",
+            "booking": "Randevu",
             "apps": "Öğrenci ve veliler",
             "pricing": "Fiyatlar",
             "login": "Giriş yap",
             "start": "Ücretsiz başla",
-            "language": "Dil"
+            "language": "Dil",
+            "menu": "Menü",
+            "close": "Menüyü kapat"
         },
         "hero": {
             "kicker": "Kur'an kursu ve hafızlık takip platformu",
@@ -125,6 +128,97 @@
                     "alt": "Mesaj kaydı: bildirimleri kimin aldığı, Telegram ve tarayıcı bildirimiyle giden mesajlar"
                 }
             ]
+        },
+        "booking": {
+            "kicker": "Öğrenci ve hocalar için okuma randevusu",
+            "title": "Her okumaya bir randevu",
+            "lead": "Beklemek yok: öğrenci uygulamadan hocasıyla randevu alır, ikisine de randevudan önce hatırlatma gider.",
+            "tap": "Bir saat seçip randevu alın, hocaya gideni görün.",
+            "stepsAria": "Randevu nasıl işler",
+            "steps": [
+                {
+                    "name": "Hoca saatlerini belirler",
+                    "text": "Her hafta; izin günü tek dokunuşla."
+                },
+                {
+                    "name": "Öğrenci randevu alır",
+                    "text": "Okuma gününde; süre sayfalarından hesaplanır."
+                },
+                {
+                    "name": "İkisine de hatırlatılır",
+                    "text": "Hocaya hemen, ikisine de randevudan önce."
+                },
+                {
+                    "name": "Yoklama kendiliğinden alınır",
+                    "text": "Değerlendirmeyle; devamsızlık yönetime bildirilir."
+                }
+            ],
+            "facts": [
+                "Herkes saati kendi ülkesinin saatiyle görür",
+                "Tek dokunuşla WhatsApp",
+                "Tüm paketlerde"
+            ],
+            "demo": {
+                "aria": "Randevu almayı deneyin: öğrencinin ve hocanın ekranı",
+                "student": "Yusuf Ahmed",
+                "next": "Sıradaki okuma",
+                "day": "Salı",
+                "dayText": "Salı",
+                "parts": [
+                    {
+                        "kind": "Ezber",
+                        "what": "Hâkka Suresi"
+                    },
+                    {
+                        "kind": "Tekrar",
+                        "what": "Mülk Suresi"
+                    }
+                ],
+                "pages": "3 sayfa",
+                "sheetTitle": "Randevu al",
+                "minutes": "{n} dk",
+                "pick": "Saati seçin",
+                "bookAt": "{time} al",
+                "yourTime": "Randevunuz {time}",
+                "with": "{name} ile",
+                "change": "Değiştir",
+                "again": "Baştan başla",
+                "whatsapp": "WhatsApp",
+                "teachers": [
+                    {
+                        "name": "Muhammed Salim",
+                        "students": [
+                            "Ömer Halid",
+                            "Zeyd Mahmud",
+                            "Enes Said"
+                        ]
+                    },
+                    {
+                        "name": "Halid Yusuf",
+                        "students": [
+                            "Hamza Ali",
+                            "Bilal Sami"
+                        ]
+                    }
+                ],
+                "today": "Bugünün randevuları",
+                "hours": "Saatleri {from} – {to}",
+                "isNew": "Yeni",
+                "held": "Geldi",
+                "heldNote": "Yoklama değerlendirmeyle alındı.",
+                "now": "şimdi",
+                "newTitle": "Yeni randevu",
+                "newText": "{student} sizinle okuma randevusu aldı: {day}, saat {time} ({n} dakika).",
+                "soonTitle": "Yaklaşan randevu",
+                "soonText": "{student} ile okuma randevunuz yaklaşıyor: {day}, saat {time} ({n} dakika).",
+                "soonStudentTitle": "Randevunuz yaklaşıyor",
+                "soonStudentText": "{teacher} ile okuma randevunuz yaklaşıyor: {day}, saat {time} ({n} dakika).",
+                "clock": {
+                    "h12": false,
+                    "am": "{t}",
+                    "pm": "{t}"
+                }
+            }
         },
         "admin": {
             "kicker": "Kur'an kursu yönetim paneli",
@@ -256,6 +350,7 @@
                 "Mushaf üzerinde değerlendirme",
                 "İstatistikler ve dışa aktarma",
                 "Otomatik hatırlatmalar",
+                "Okuma randevusu",
                 "Öğrenci ve veli uygulaması",
                 "Çoklu dil",
                 "Kurumunuza özel alan"
@@ -282,6 +377,10 @@
                 {
                     "question": "Veliler çocuklarını takip edebilir mi?",
                     "answer": "Evet. Velinin kendine ait bir Hafız hesabı vardır; buradan çocuklarının ezberlerini ve sonuçlarını görür, her dersin sonucu kendisine otomatik gelir ve uygulamadan halka sorumlusuna mesaj gönderebilir."
+                },
+                {
+                    "question": "Öğrenci okuma randevusunu nasıl alır?",
+                    "answer": "Her hoca Hafız'da haftalık saatlerini belirler; öğrenci okuma gününde uygulamadan hocalarından biriyle randevu alır, süresi sayfa sayısından hesaplanır. Hocaya hemen bildirilir, ikisine de randevudan önce hatırlatılır ve yoklama değerlendirmeyle alınır. Randevu tüm paketlerde vardır ve kurum ayarlarından açılır."
                 },
                 {
                     "question": "Mushaf internetsiz çalışır mı?",
@@ -328,7 +427,9 @@
             "rights": "Tüm hakları saklıdır.",
             "whatsapp": "WhatsApp",
             "email": "E-posta",
-            "instagram": "Instagram"
-        }
+            "instagram": "Instagram",
+            "youtube": "YouTube"
+        },
+        "toTop": "Başa dön"
     }
 }

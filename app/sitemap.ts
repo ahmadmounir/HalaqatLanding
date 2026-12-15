@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { legalContent } from "@/lib/legal-content";
+import { screen, type ScreenName } from "@/lib/screens";
 import { LANGUAGES, PAGES, SITE_URL, languageAlternates, localePath, type PagePath } from "@/lib/site";
 
 const absolute = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
@@ -29,6 +30,15 @@ function lastModified(page: PagePath): Date {
   return homeLastChanged();
 }
 
+/**
+ * The app's own screens shown on each home page, in its language: Google Images finds them through the sitemap and
+ * ties them to the page they are on (SEO, 2026-12-15).
+ */
+const HOME_SCREENS: ScreenName[] = [
+  "staff-grading", "dashboard", "staff-dashboard", "staff-leaderboard", "student-home", "student-mistakes",
+  "student-certificate", "parent-child", "reciters", "ayah-share",
+];
+
 /** Every page in every language, each with its hreflang alternates (Google reads them from the sitemap too). */
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.flatMap((page) => {
@@ -41,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: page === "" ? ("weekly" as const) : ("yearly" as const),
       priority: page === "" ? 1 : 0.3,
       alternates: { languages },
+      ...(page === "" ? { images: HOME_SCREENS.map((name) => `${SITE_URL}${screen(name, language).src}`) } : {}),
     }));
   });
 }

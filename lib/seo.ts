@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { translations } from "@/lib/translations";
 import { screen, type ScreenName } from "@/lib/screens";
 import { legalContent } from "@/lib/legal-content";
-import { CONTACT_EMAIL, INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/lib/contact";
+import { CONTACT_EMAIL, INSTAGRAM_URL, WHATSAPP_NUMBER, YOUTUBE_URL } from "@/lib/contact";
 import { PERIODS, PLAN_ORDER, PLAN_STUDENTS, PRICES, type PlanId } from "@/lib/plans";
 import {
   LANGUAGES,
@@ -144,7 +144,8 @@ export function homeStructuredData(language: Language) {
         },
         image: { "@id": `${SITE_URL}/#logo` },
         email: CONTACT_EMAIL,
-        sameAs: [INSTAGRAM_URL],
+        // The brand's own profiles: they tie the name «حافظ» to this site for search engines and AI answers
+        sameAs: [INSTAGRAM_URL, YOUTUBE_URL],
         contactPoint: [
           { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, telephone: phone, availableLanguage: languages },
           // The paid plans are sold over WhatsApp
