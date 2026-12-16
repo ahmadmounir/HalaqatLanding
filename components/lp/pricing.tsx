@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/lib/i18n";
-import { SIGNUP_URL } from "@/lib/site";
+import { signupUrl } from "@/lib/site";
 import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { fill } from "@/lib/fill";
 import { Check } from "@/components/lp/icons";
@@ -46,7 +46,7 @@ export function Pricing() {
           const plan = p.plans[id];
           const featured = id === "pro";
 
-          let cta = { label: p.startFree, href: `${SIGNUP_URL}?plan=free&lang=${language}`, external: false };
+          let cta = { label: p.startFree, href: signupUrl(language), external: false };
           if (price === "custom") cta = { label: p.contact, href: waLink(p.waEnterprise), external: true };
           if (paid)
             cta = {

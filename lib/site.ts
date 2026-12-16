@@ -17,6 +17,15 @@ export const LOGIN_URL = `${PORTAL_URL}/auth/login`;
  *  that the platform team approves. */
 export const SIGNUP_URL = `${PORTAL_URL}/signup`;
 
+/**
+ * The app's sign-in / sign-up in the page's language: the app reads `?lang=` before the language saved in the
+ * browser and takes it out of the address (the owner, 2026-12-16: a Turkish visitor landed on an Arabic sign-in page).
+ */
+export const loginUrl = (language: Language) => `${LOGIN_URL}?lang=${language}`;
+
+/** The free plan's sign-up, in the page's language. */
+export const signupUrl = (language: Language) => `${SIGNUP_URL}?plan=free&lang=${language}`;
+
 export const LANGUAGES = ["ar", "en", "tr", "ru", "uz"] as const;
 export type Language = (typeof LANGUAGES)[number];
 

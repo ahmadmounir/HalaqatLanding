@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/i18n";
-import { LANGUAGES, LANGUAGE_INFO, LOGIN_URL, SIGNUP_URL, isLanguage, localePath } from "@/lib/site";
+import { LANGUAGES, LANGUAGE_INFO, isLanguage, localePath, loginUrl, signupUrl } from "@/lib/site";
 import { Check, Globe } from "@/components/lp/icons";
 import { MenuButton, SiteMenu, letPageGo } from "@/components/lp/site-menu";
 
@@ -89,10 +89,10 @@ export function SiteHeader() {
               </a>
             ))}
           </div>
-          <a className="link" href={LOGIN_URL}>
+          <a className="link" href={loginUrl(language)}>
             {nav.login}
           </a>
-          <a className="btn btn-ink" href={`${SIGNUP_URL}?plan=free&lang=${language}`}>
+          <a className="btn btn-ink" href={signupUrl(language)}>
             {nav.start}
           </a>
           <MenuButton open={menu} onToggle={() => setMenu((open) => !open)} />

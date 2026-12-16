@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
-import { LOGIN_URL, SIGNUP_URL } from "@/lib/site";
+import { loginUrl, signupUrl } from "@/lib/site";
 import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { fill } from "@/lib/fill";
 import { Voice } from "@/components/lp/icons";
@@ -28,7 +28,7 @@ export function Finale() {
   const name = org.trim() || f.fallbackName;
   const href = large
     ? `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(fill(f.waMessage, { name }))}`
-    : `${SIGNUP_URL}?plan=free&lang=${language}`;
+    : signupUrl(language);
 
   return (
     <section className="finale" id="start" aria-labelledby="cta-title">
@@ -56,7 +56,7 @@ export function Finale() {
           {large ? f.whatsapp : f.start}
         </a>
         <p className="d-foot">
-          {f.haveAccount} <a className="link" href={LOGIN_URL}>{f.login}</a>
+          {f.haveAccount} <a className="link" href={loginUrl(language)}>{f.login}</a>
         </p>
       </form>
     </section>

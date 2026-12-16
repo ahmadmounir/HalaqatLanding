@@ -12,7 +12,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useLanguage } from "@/lib/i18n";
-import { SIGNUP_URL } from "@/lib/site";
+import { signupUrl } from "@/lib/site";
 import { fill } from "@/lib/fill";
 import { PAGE_582 } from "@/lib/mushaf-page-582";
 import { ArrowForward, Person, Tap } from "@/components/lp/icons";
@@ -59,7 +59,7 @@ export function Hero() {
       <div className="hero-lead">
         <p>{h.lead}</p>
         <div className="hero-actions">
-          <a className="btn btn-ink" href={`${SIGNUP_URL}?plan=free&lang=${language}`}>
+          <a className="btn btn-ink" href={signupUrl(language)}>
             {h.cta}
             <ArrowForward className="flip" />
           </a>

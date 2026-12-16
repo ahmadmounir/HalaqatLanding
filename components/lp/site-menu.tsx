@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
-import { LANGUAGES, LANGUAGE_INFO, LOGIN_URL, SIGNUP_URL, localePath } from "@/lib/site";
+import { LANGUAGES, LANGUAGE_INFO, localePath, loginUrl, signupUrl } from "@/lib/site";
 import { CONTACT_EMAIL, INSTAGRAM_URL, WHATSAPP_NUMBER, YOUTUBE_URL } from "@/lib/contact";
 import { holdScroll } from "@/components/lp/smooth-scroll";
 import { usePagePart } from "@/components/lp/site-header";
@@ -137,10 +137,10 @@ export function SiteMenu({ open, onClose, links }: { open: boolean; onClose: () 
       </nav>
 
       <div className="menu-foot" style={{ ["--i" as string]: links.length }}>
-        <a className="btn btn-gold menu-start" href={`${SIGNUP_URL}?plan=free&lang=${language}`}>
+        <a className="btn btn-gold menu-start" href={signupUrl(language)}>
           {t.lp.nav.start}
         </a>
-        <a className="menu-login" href={LOGIN_URL}>
+        <a className="menu-login" href={loginUrl(language)}>
           {t.lp.nav.login}
         </a>
         <div className="menu-langs" role="group" aria-label={t.lp.nav.language}>

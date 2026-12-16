@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/lib/i18n";
 import { CONTACT_EMAIL, INSTAGRAM_URL, WHATSAPP_NUMBER, YOUTUBE_URL } from "@/lib/contact";
-import { LANGUAGES, LANGUAGE_INFO, LOGIN_URL, SIGNUP_URL, localePath } from "@/lib/site";
+import { LANGUAGES, LANGUAGE_INFO, localePath, loginUrl, signupUrl } from "@/lib/site";
 import { usePagePart } from "@/components/lp/site-header";
 import { Instagram, Mail, WhatsApp, YouTube } from "@/components/lp/icons";
 
@@ -49,8 +49,8 @@ export function SiteFooter() {
         <nav className="f-col" aria-labelledby="f-start">
           <p className="f-col-title" id="f-start">{f.start}</p>
           <ul>
-            <li><a href={`${SIGNUP_URL}?plan=free&lang=${language}`}>{f.signup}</a></li>
-            <li><a href={LOGIN_URL}>{f.login}</a></li>
+            <li><a href={signupUrl(language)}>{f.signup}</a></li>
+            <li><a href={loginUrl(language)}>{f.login}</a></li>
             <li><a href={`${href()}#faq`}>{f.faq}</a></li>
           </ul>
         </nav>
