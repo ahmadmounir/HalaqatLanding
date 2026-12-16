@@ -5,6 +5,14 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
+# After every production deploy, tell Bing, Yandex and the other IndexNow engines that the sitemap's pages changed.
+# The key is also served as public/<key>.txt: change both together (plugins/indexnow/index.js).
+[[plugins]]
+  package = "/plugins/indexnow"
+  [plugins.inputs]
+    site = "https://alhafiz.app"
+    key = "554f3bf3f7acc13e2ede39e3c35d9b07"
+
 # Static files the CDN serves itself. The mushaf fonts never change (the Complex's files, unmodified): a year.
 # The landing pictures: a week (a changed picture gets a new file name anyway, see scripts/share-images.md).
 [[headers]]

@@ -1,0 +1,8 @@
+name: netlify-plugin-indexnow-alhafiz
+inputs:
+  - name: site
+    description: The site's address, without a trailing slash (its sitemap and key file are read from there).
+    required: true
+  - name: key
+    description: The IndexNow key; the site serves it as public/<key>.txt.
+    required: true

@@ -5,7 +5,7 @@
     "seo": {
         "siteName": "Hafız",
         "title": "Hafız — Kur'an kursu yönetimi ve hafızlık takip platformu",
-        "description": "Kur'an kursu ve hafızlık takibi: ezberi Mushaf sayfasında değerlendirin, tekrarı izleyin, hatırlatmalar otomatik gitsin. 20 öğrenciye kadar ücretsiz.",
+        "description": "Kur'an kursu ve hafızlık takibi, beş dilde: ezberi Mushaf sayfasında değerlendirin, tekrarı izleyin, hatırlatmalar otomatik gitsin. 20 öğrenciye kadar ücretsiz.",
         "shareTitle": "Hafız — her tilavet, her öğrenci tek bir yerde",
         "shareDescription": "Kur'an kursu ve halka yönetimi: tilavetler, Mushaf üzerinde değerlendirme, istatistikler ve otomatik hatırlatmalar. 20 öğrenciye kadar ücretsiz.",
         "imageAlt": "Hafız: bir Kur'an kursunun paneli ve öğrenciye giden bir hatırlatma",
@@ -34,7 +34,7 @@
             "kicker": "Kur'an kursu ve hafızlık takip platformu",
             "title1": "Her tilavet,",
             "title2": "Mushaf sayfasında.",
-            "lead": "Hafız, Kur'an kursları ve hafızlık halkaları için bulut tabanlı bir yönetim platformudur: öğretmen ezberi Mushaf sayfasında kelimeye dokunarak değerlendirir ve puan kendiliğinden hesaplanır, yönetim her halkayı ve öğrenciyi tek panelden takip eder, veli çocuğunun ezberini ve tekrarını görür, hatırlatmalar otomatik gider.",
+            "lead": "Hafız, Kur'an kursları ve hafızlık halkaları için Türkçe, Arapça, İngilizce, Rusça ve Özbekçe çalışan bulut tabanlı bir yönetim platformudur: öğretmen ezberi Mushaf sayfasında kelimeye dokunarak değerlendirir ve puan kendiliğinden hesaplanır, yönetim her halkayı ve öğrenciyi tek panelden takip eder, veli çocuğunun ezberini ve tekrarını görür, hatırlatmalar otomatik gider.",
             "cta": "Ücretsiz başla",
             "try": "Değerlendirmeyi dene",
             "note": "20 öğrenciye kadar ücretsiz.",
@@ -352,7 +352,7 @@
                 "Otomatik hatırlatmalar",
                 "Okuma randevusu",
                 "Öğrenci ve veli uygulaması",
-                "Çoklu dil",
+                "Beş dil",
                 "Kurumunuza özel alan"
             ]
         },
@@ -365,6 +365,10 @@
                 {
                     "question": "Nasıl başlarız?",
                     "answer": "E-postanızla bir Hafız hesabı oluşturup kurumunuzun bilgilerini gönderin; başvuruyu inceledikten sonra kurumunuzun alanını açarız. Ardından halkaları, öğretmenleri ve öğrencileri eklersiniz ya da öğrencilere kurumunuza özel kayıt bağlantısını gönderirsiniz; kurulumda WhatsApp üzerinden yardım ederiz."
+                },
+                {
+                    "question": "Hafız hangi dilleri destekliyor?",
+                    "answer": "Hafız; Arapça, İngilizce, Türkçe, Rusça ve Özbekçe'yi destekler. Herkes uygulamanın dilini kendisi seçer ve otomatik mesajlar, okuyan kişinin dilinde gider."
                 },
                 {
                     "question": "Hafız'ın fiyatı nedir?",
@@ -389,10 +393,6 @@
                 {
                     "question": "Verilerimiz başkalarından ayrı mı?",
                     "answer": "Evet. Hafız'da her kurumun başka hiçbir kurumun göremediği kendi alanı vardır; bu alanın içinde de herkes yetkisinin izin verdiğini görür: yönetim, öğretmenler, öğrenciler ve veliler. Platformla bağlantı her zaman şifrelidir."
-                },
-                {
-                    "question": "Hafız hangi dilleri destekliyor?",
-                    "answer": "Hafız; Arapça, İngilizce, Türkçe, Rusça ve Özbekçe'yi destekler. Herkes uygulamanın dilini kendisi seçer ve otomatik mesajlar, okuyan kişinin dilinde gider."
                 }
             ]
         },

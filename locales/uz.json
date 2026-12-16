@@ -5,7 +5,7 @@
     "seo": {
         "siteName": "Hafiz",
         "title": "Hafiz — Qur’on yodlash va halqalarni boshqarish ilovasi",
-        "description": "Yod topshirishni Mushaf sahifasida baholang, har bir o‘quvchining yodlash va takrorlashini kuzating, eslatmalar avtomatik ketsin. 20 o‘quvchigacha bepul.",
+        "description": "O‘zbek, rus va yana uch tilda. Yod topshirishni Mushaf sahifasida baholang, takrorlashni kuzating, eslatmalar avtomatik ketsin. 20 o‘quvchigacha bepul.",
         "shareTitle": "Hafiz — har bir yod topshirish, har bir o‘quvchi bir joyda",
         "shareDescription": "Qur’on halqalari va hofizlik maktablarini boshqarish: yod topshirish, Mushafda baholash, statistika va avtomatik eslatmalar. 20 o‘quvchigacha bepul.",
         "imageAlt": "Hafiz: Qur’on maktabining boshqaruv paneli va o‘quvchiga yuborilgan eslatma",
@@ -34,7 +34,7 @@
             "kicker": "Qur’on maktabi va halqalarni boshqarish platformasi",
             "title1": "Har bir yod topshirish —",
             "title2": "Mushaf sahifasida.",
-            "lead": "Hafiz — Qur’on yodlash (hofizlik) halqalari va maktablari uchun bulutli platforma: ustoz har bir yod topshirishni Mushaf sahifasidagi so‘zga bosib baholaydi, administratorlar har bir halqa va o‘quvchini kuzatib boradi, ota-onalar farzandining yodlash va takrorlashini ko‘radi, eslatmalar esa avtomatik yuboriladi.",
+            "lead": "Hafiz — Qur’on yodlash (hofizlik) halqalari va maktablari uchun o‘zbek, rus, arab, ingliz va turk tillaridagi bulutli platforma: ustoz har bir yod topshirishni Mushaf sahifasidagi so‘zga bosib baholaydi, administratorlar har bir halqa va o‘quvchini kuzatib boradi, ota-onalar farzandining yodlash va takrorlashini ko‘radi, eslatmalar esa avtomatik yuboriladi.",
             "cta": "Bepul boshlash",
             "try": "Baholab ko‘ring",
             "note": "20 o‘quvchigacha bepul.",
@@ -352,7 +352,7 @@
                 "Avtomatik eslatmalar",
                 "Yod topshirish navbati",
                 "O‘quvchi va ota-ona ilovasi",
-                "Ko‘p tilli",
+                "Besh til",
                 "Tashkilotingiz uchun alohida maydon"
             ]
         },
@@ -365,6 +365,10 @@
                 {
                     "question": "Qanday boshlaymiz?",
                     "answer": "Emailingiz bilan Hafiz hisobini yarating va tashkilotingiz ma’lumotlarini yuboring; so‘rovni ko‘rib chiqqach, tashkilotingiz maydonini ochamiz. So‘ng halqalar, ustozlar va o‘quvchilarni qo‘shasiz yoki o‘quvchilarga tashkilotingizning ro‘yxatdan o‘tish havolasini yuborasiz, biz esa WhatsApp orqali sozlashda yordam beramiz."
+                },
+                {
+                    "question": "Hafiz qaysi tillarni qo‘llab-quvvatlaydi?",
+                    "answer": "Hafiz o‘zbek, arab, ingliz, turk va rus tillarini qo‘llab-quvvatlaydi. Har kim ilova tilini o‘zi tanlaydi, avtomatik xabarlar esa ularni o‘qiydigan kishining tilida keladi."
                 },
                 {
                     "question": "Hafiz qancha turadi?",
@@ -389,10 +393,6 @@
                 {
                     "question": "Ma’lumotlarimiz boshqalardan alohida saqlanadimi?",
                     "answer": "Ha. Hafizdagi har bir tashkilotning boshqa hech bir tashkilot ko‘ra olmaydigan o‘z maydoni bor, uning ichida esa har kim o‘z roli ruxsat bergan narsani ko‘radi: administratorlar, ustozlar, o‘quvchilar va ota-onalar. Platformaga ulanish doimo shifrlangan."
-                },
-                {
-                    "question": "Hafiz qaysi tillarni qo‘llab-quvvatlaydi?",
-                    "answer": "Hafiz o‘zbek, arab, ingliz, turk va rus tillarini qo‘llab-quvvatlaydi. Har kim ilova tilini o‘zi tanlaydi, avtomatik xabarlar esa ularni o‘qiydigan kishining tilida keladi."
                 }
             ]
         },

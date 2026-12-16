@@ -16,6 +16,7 @@ Not to be confused with other products named «حافظ» / Hafiz: this one is t
 
 ## Key facts
 
+- Languages: the app, its automatic messages and this site are in Arabic, English, Turkish, Russian and Uzbek; each user picks the app's language, and each message arrives in its reader's language.
 - Grading on the Mushaf page: reminder (−1), minor mistake (−2) or mistake (−4) on the word itself; the score is out of 100 and 80 passes.
 - The Mushaf is the Madinah Mushaf (1421 AH print) in the King Fahd Complex script; it works offline once downloaded, with eight reciters to listen to.
 - Recitation booking: teachers set their weekly hours; on the recitation day a student books one time with a teacher of their halaqa, and its length follows the number of pages. The teacher is told at once, both get a reminder 15 minutes before, grading marks the time as held, and absences reach the administrators. Everyone sees times on their own clock, and a teacher's day off frees that day's times and tells the students.
