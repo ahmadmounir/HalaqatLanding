@@ -3,21 +3,10 @@
 // none of the site's pages on 2026-12-17, and ChatGPT's and Copilot's searches read Bing; Yandex matters for /ru and
 // /uz. The addresses are the live sitemap's, the key is the file public/<key>.txt. It never fails a deploy: whatever
 // goes wrong is only written to the deploy log.
+const { sitemapUrls } = require("./sitemap");
+
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const TIMEOUT_MS = 15000;
-
-/** The sitemap's page addresses (`<loc>`, not `<image:loc>`) on this host only. */
-function sitemapUrls(xml, host) {
-  return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)]
-    .map((match) => match[1])
-    .filter((url) => {
-      try {
-        return new URL(url).host === host;
-      } catch {
-        return false;
-      }
-    });
-}
 
 async function onSuccess({ inputs }) {
   if (process.env.CONTEXT !== "production") {
@@ -59,4 +48,5 @@ async function onSuccess({ inputs }) {
   }
 }
 
-module.exports = { onSuccess, sitemapUrls };
+// Only event handlers: Netlify refuses a plugin that exports anything else (the helper is in sitemap.js)
+module.exports = { onSuccess };
