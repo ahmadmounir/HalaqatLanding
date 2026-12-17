@@ -6,6 +6,7 @@
         "siteName": "Hafiz",
         "title": "Hafiz — Quran school and halaqa management platform",
         "description": "Quran school and halaqa software in Arabic, English, Turkish, Russian and Uzbek: grade recitations on the Mushaf, book recitation times. Free up to 20 students.",
+        "appDescription": "Hafiz is a cloud platform for Quran memorization (hifz) circles and schools, in Arabic, English, Turkish, Russian and Uzbek: teachers grade each recitation with a tap on the word in the Mushaf page, administrators follow every halaqa and student, parents see their child's memorization and revision, and reminders go out automatically.",
         "shareTitle": "Hafiz — every recitation, every student, in one place",
         "shareDescription": "Quran school and halaqa management: recitations, grading on the Mushaf, statistics and automatic reminders. Free for up to 20 students.",
         "imageAlt": "Hafiz: a Quran school's dashboard and a reminder sent to a student",
@@ -34,7 +35,7 @@
             "kicker": "Quran school and halaqa management platform",
             "title1": "Every recitation,",
             "title2": "on the Mushaf page.",
-            "lead": "Hafiz is a cloud platform for Quran memorization (hifz) circles and schools, in Arabic, English, Turkish, Russian and Uzbek: teachers grade each recitation with a tap on the word in the Mushaf page, administrators follow every halaqa and student, parents see their child's memorization and revision, and reminders go out automatically.",
+            "lead": "Hafiz is a cloud platform for Quran memorization (hifz) circles and schools: teachers grade each recitation with a tap on the word in the Mushaf page, administrators follow every halaqa and student, parents see their child's memorization and revision, and reminders go out automatically.",
             "cta": "Start free",
             "try": "Try grading",
             "note": "Free for up to 20 students.",
@@ -352,7 +353,7 @@
                 "Automatic reminders",
                 "Recitation booking",
                 "Student and parent app",
-                "Five languages",
+                "Multi-language",
                 "A private space for your organization"
             ]
         },
@@ -365,10 +366,6 @@
                 {
                     "question": "How do we start?",
                     "answer": "Create a Hafiz account with your email and send your organization's details; we open its space once we have reviewed the request. Then you add your halaqat, teachers and students, or send students your organization's own sign-up link, and we help you set up over WhatsApp."
-                },
-                {
-                    "question": "Which languages does Hafiz support?",
-                    "answer": "Hafiz speaks Arabic, English, Turkish, Russian and Uzbek. Everyone chooses the app's language, and automatic messages arrive in the language of the person who reads them."
                 },
                 {
                     "question": "How much does Hafiz cost?",
@@ -393,6 +390,10 @@
                 {
                     "question": "Is our data kept apart from others?",
                     "answer": "Yes. Every organization in Hafiz has its own space that no other organization can see, and inside it each person sees what their role allows: administrators, teachers, students and parents. The connection to the platform is always encrypted."
+                },
+                {
+                    "question": "Which languages does Hafiz support?",
+                    "answer": "Hafiz speaks Arabic, English, Turkish, Russian and Uzbek. Everyone chooses the app's language, and automatic messages arrive in the language of the person who reads them."
                 }
             ]
         },

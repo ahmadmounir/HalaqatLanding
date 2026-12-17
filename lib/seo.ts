@@ -185,7 +185,9 @@ export function homeStructuredData(language: Language) {
         name: t.seo.siteName,
         alternateName: names,
         url,
-        description: t.lp.hero.lead,
+        // The hero's definition plus the five languages: the owner wants the languages in what search engines read,
+        // not in the text visitors see first (2026-12-17)
+        description: t.seo.appDescription,
         disambiguatingDescription: t.seo.disambiguation,
         applicationCategory: "EducationalApplication",
         applicationSubCategory: t.seo.appCategory,
