@@ -843,6 +843,7 @@ html.menu-open { overflow: hidden; }
 .legal-block h2 { font-size: var(--s-m); line-height: 1.4; font-weight: 700; }
 .legal-block p, .legal-block ul { margin: 12px 0 0; color: var(--text); }
 .legal-block ul { padding-inline-start: 1.2em; display: grid; gap: 8px; }
+.legal-contact { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
 .legal + .footer, .legal-page .footer { margin-top: var(--section); }
 
 /* ── The 404 page ── */

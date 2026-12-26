@@ -219,7 +219,8 @@ export function homeStructuredData(language: Language) {
 /** A legal page: what it is, when it last changed (the date it shows) and where it sits (Home › Privacy). */
 export function legalStructuredData(language: Language, page: PagePath, name: string) {
   const url = `${SITE_URL}${localePath(language, page)}`;
-  const document = page === "/terms" ? legalContent[language].terms : legalContent[language].privacy;
+  const { privacy, terms, deletion } = legalContent[language];
+  const document = page === "/terms" ? terms : page === "/delete-account" ? deletion : privacy;
   const site = translations[language].seo.siteName;
   return {
     "@context": "https://schema.org",

@@ -4,14 +4,14 @@
   "privacy": {
     "title": "Maxfiylik siyosati",
     "lastUpdatedLabel": "So‘nggi yangilanish",
-    "lastUpdated": "2026-04-28",
+    "lastUpdated": "2026-12-26",
     "aboutTitle": "Maqsad",
     "aboutText": "Ushbu Maxfiylik siyosati Hafiz platformasidan foydalanganingizda shaxsiy ma’lumotlarni qanday yig‘ishimiz, foydalanishimiz, saqlashimiz va himoya qilishimizni tushuntiradi.",
     "sections": [
       {
         "title": "Ma’lumotlarni yig‘ish",
         "items": [
-          "Biz siz taqdim etgan shaxsingizni aniqlovchi va aloqa ma’lumotlarini, masalan, ism va elektron pochta manzilini yig‘ishimiz mumkin.",
+          "Siz yoki tashkilotingiz taqdim etgan ism, elektron pochta manzili va telefon raqami kabi shaxsiy va aloqa ma’lumotlarini yig‘ishimiz mumkin.",
           "Biz texnik va foydalanish ma’lumotlarini, jumladan IP manzil, brauzer turi, qurilma ma’lumotlari, tashrif buyurilgan sahifalar va harakatlar jurnallarini yig‘ishimiz mumkin.",
           "Biz faqat xizmatning ishlashi, xavfsizligi va takomillashtirilishi uchun zarur bo‘lgan ma’lumotlarni yig‘amiz."
         ]
@@ -52,11 +52,76 @@
         "title": "Ma’lumotlarni saqlash va xavfsizlik",
         "items": [
           "Shaxsiy ma’lumotlarni faqat huquqiy va operatsion maqsadlar uchun zarur bo‘lgan muddat davomida saqlaymiz.",
+          "Foydalanish yozuvlarini bir yildan keyin, xatolik hisobotlarini 90 kundan keyin o‘chiramiz.",
           "Ma’lumotlarni ruxsatsiz kirish, yo‘qotish yoki noto‘g‘ri foydalanishdan himoya qilish uchun tashkiliy va texnik choralarni qo‘llaymiz."
+        ]
+      },
+      {
+        "title": "O‘quvchilar va ota-onalar ilovasi",
+        "items": [
+          "Android uchun Hafiz ilovasi tashkiloti hisob ochib bergan o‘quvchilar va ota-onalar uchundir. U sayt bilan bir xil ma’lumotlardan foydalanadi.",
+          "Ilovada reklama ham, reklama kuzatuvi ham yo‘q; u joylashuvingiz, kontaktlaringiz, kamerangiz yoki mikrofoningizni so‘ramaydi.",
+          "Bildirishnomalarga ruxsat bersangiz, qurilmangiz kodini saqlaymiz va ularni Google’ning Firebase xizmati yetkazadi. Ularni telefon sozlamalarida istalgan vaqtda o‘chirib qo‘yishingiz mumkin."
+        ]
+      },
+      {
+        "title": "Bolalar ma’lumotlari",
+        "items": [
+          "O‘quvchi bola bo‘lishi mumkin. Bola ilovada o‘zi hisob ocha olmaydi: hisobni ta’lim tashkiloti ochadi va zarur bo‘lganda ota-onaning roziligini olish uning zimmasidadir.",
+          "O‘quvchining ismi, jinsi, dars topshirish va davomat yozuvlari, natijalari va ustoz izohlarini, tashkilot qo‘shsa, aloqa ma’lumotlari va rasmini saqlaymiz.",
+          "Bu ma’lumotlardan faqat o‘quvchining yodlashini kuzatish uchun foydalanamiz, ularni sotmaymiz va reklama uchun ishlatmaymiz.",
+          "Ota-ona farzandining ma’lumotlarini ko‘rish, tuzatish yoki o‘chirishni tashkilotdan yoki bizdan so‘rashi mumkin."
+        ]
+      },
+      {
+        "title": "Hisobni o‘chirish",
+        "items": [
+          "Hisobingiz va ma’lumotlaringizni o‘chirishni istalgan vaqtda so‘rashingiz mumkin."
+        ],
+        "link": {
+          "page": "/delete-account",
+          "label": "Hisobimni qanday o‘chiraman?"
+        }
+      }
+    ]
+  },
+  "deletion": {
+    "title": "Hafiz hisobini o‘chirish",
+    "lastUpdatedLabel": "So‘nggi yangilanish",
+    "lastUpdated": "2026-12-26",
+    "aboutTitle": "Bu sahifa kimlar uchun?",
+    "aboutText": "Hafiz ilovasi yoki saytida hisobi bor barcha uchun: o‘quvchilar, ota-onalar va ustozlar. Ota-ona farzandining hisobini o‘chirishni so‘rashi mumkin.",
+    "sections": [
+      {
+        "title": "Qanday so‘raladi?",
+        "items": [
+          "Tashkilotingiz ma’muriyatiga murojaat qiling: ular o‘quvchi hisobini o‘chira oladi.",
+          "Yoki bizga elektron pochta yoki WhatsApp orqali yozing: ism, foydalanuvchi nomi yoki pochta manzili va tashkilot nomi.",
+          "Parolingizni hech qachon yubormang."
+        ]
+      },
+      {
+        "title": "Nimalar o‘chiriladi?",
+        "items": [
+          "Ism, elektron pochta, telefon raqami, rasm va parol.",
+          "Bildirishnomalar uchun ro‘yxatdan o‘tgan qurilmalar, xabarlar, kirish tarixi va ustoz izohlari."
+        ]
+      },
+      {
+        "title": "Nimalar qoladi?",
+        "items": [
+          "Dars topshirish, davomat va natija yozuvlari tashkilot statistikasi uchun qoladi, ammo ism va shaxsni bildiradigan hech qanday ma’lumotsiz."
+        ]
+      },
+      {
+        "title": "Qachon o‘chiriladi?",
+        "items": [
+          "So‘rov hisob egasi yoki uning ota-onasidan kelganini tasdiqlaganimizdan so‘ng ko‘pi bilan 30 kun ichida. O‘chirishni ortga qaytarib bo‘lmaydi."
         ]
       }
     ]
   },
+  "deletionSubject": "Hafiz hisobimni o‘chirish so‘rovi",
   "terms": {
     "title": "Foydalanish shartlari",
     "lastUpdatedLabel": "So‘nggi yangilanish",

@@ -48,7 +48,7 @@ export const LANGUAGE_INFO: Record<Language, { label: string; short: string; dir
 };
 
 /** The pages that exist in every language ("" = the home page). */
-export const PAGES = ["", "/privacy", "/terms"] as const;
+export const PAGES = ["", "/privacy", "/terms", "/delete-account"] as const;
 export type PagePath = (typeof PAGES)[number];
 
 /** "/ar", "/ar/privacy"… */

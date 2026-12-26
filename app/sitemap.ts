@@ -27,6 +27,7 @@ function homeLastChanged(): Date {
 function lastModified(page: PagePath): Date {
   if (page === "/privacy") return new Date(legalContent.en.privacy.lastUpdated);
   if (page === "/terms") return new Date(legalContent.en.terms.lastUpdated);
+  if (page === "/delete-account") return new Date(legalContent.en.deletion.lastUpdated);
   return homeLastChanged();
 }
 
