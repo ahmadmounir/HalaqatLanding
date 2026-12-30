@@ -43,6 +43,7 @@ export function SiteFooter() {
             <li><a href={`${href()}#messages`}>{nav.messages}</a></li>
             <li><a href={`${href()}#staff`}>{nav.staff}</a></li>
             <li><a href={`${href()}#booking`}>{nav.booking}</a></li>
+            <li><a href={`${href()}#finance`}>{nav.finance}</a></li>
             <li><a href={`${href()}#pricing`}>{nav.pricing}</a></li>
           </ul>
         </nav>

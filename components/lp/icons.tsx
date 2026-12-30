@@ -72,6 +72,12 @@ export const Bell = (p: IconProps) => (
 export const CalendarClock = (p: IconProps) => (
   <svg {...base} {...p}><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5M16 2v4M8 2v4M3 10h5" /><circle cx="16" cy="16" r="6" /><path d="M16 14v2.2l1.6 1" /></svg>
 );
+export const Wallet = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3M3 6v13a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3" /><path d="M18 12a2 2 0 0 0 0 5h4v-5z" /></svg>
+);
+export const Cross = (p: IconProps) => (
+  <svg {...base} strokeWidth={2.6} {...p}><path d="M18 6 6 18M6 6l12 12" /></svg>
+);
 export const Clock = (p: IconProps) => (
   <svg {...base} {...p}><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
 );

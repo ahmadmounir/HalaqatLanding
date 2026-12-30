@@ -39,6 +39,7 @@ export function SiteHeader() {
       { hash: "#messages", label: nav.messages },
       { hash: "#staff", label: nav.staff },
       { hash: "#booking", label: nav.booking },
+      { hash: "#finance", label: nav.finance },
       { hash: "#apps", label: nav.apps },
       { hash: "#pricing", label: nav.pricing },
     ],

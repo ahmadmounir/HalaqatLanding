@@ -5,8 +5,8 @@
     "seo": {
         "siteName": "Hafiz",
         "title": "Hafiz — Qur’on yodlash va halqalarni boshqarish ilovasi",
-        "description": "O‘zbek, rus va yana uch tilda. Yod topshirishni Mushaf sahifasida baholang, takrorlashni kuzating, eslatmalar avtomatik ketsin. 20 o‘quvchigacha bepul.",
-        "appDescription": "Hafiz — Qur’on yodlash (hofizlik) halqalari va maktablari uchun o‘zbek, rus, arab, ingliz va turk tillaridagi bulutli platforma: ustoz har bir yod topshirishni Mushaf sahifasidagi so‘zga bosib baholaydi, administratorlar har bir halqa va o‘quvchini kuzatib boradi, ota-onalar farzandining yodlash va takrorlashini ko‘radi, eslatmalar esa avtomatik yuboriladi.",
+        "description": "O‘zbek, rus va yana uch tilda. Yod topshirishni Mushaf sahifasida baholang, takrorlash va to‘lovlarni kuzating, eslatmalar avtomatik ketsin. 20 o‘quvchigacha bepul.",
+        "appDescription": "Hafiz — Qur’on yodlash (hofizlik) halqalari va maktablari uchun o‘zbek, rus, arab, ingliz va turk tillaridagi bulutli platforma: ustoz har bir yod topshirishni Mushaf sahifasidagi so‘zga bosib baholaydi, administratorlar har bir halqa va o‘quvchini kuzatib boradi, ota-onalar farzandining yodlash va takrorlashini ko‘radi, eslatmalar avtomatik yuboriladi, to‘lovlar, maoshlar va xarajatlar esa bir joyda yuritiladi.",
         "shareTitle": "Hafiz — har bir yod topshirish, har bir o‘quvchi bir joyda",
         "shareDescription": "Qur’on halqalari va hofizlik maktablarini boshqarish: yod topshirish, Mushafda baholash, statistika va avtomatik eslatmalar. 20 o‘quvchigacha bepul.",
         "imageAlt": "Hafiz: Qur’on maktabining boshqaruv paneli va o‘quvchiga yuborilgan eslatma",
@@ -23,6 +23,7 @@
             "messages": "Xabarlar",
             "staff": "Ustoz va ma’muriyat",
             "booking": "Navbat",
+            "finance": "Moliya",
             "apps": "O‘quvchi va ota-ona",
             "pricing": "Narxlar",
             "login": "Kirish",
@@ -235,6 +236,38 @@
                 "Har bir tashkilot uchun alohida maydon"
             ]
         },
+        "finance": {
+            "kicker": "O‘quvchilar to‘lovi va ustozlar maoshi",
+            "title": "Maktabingiz moliyasi bir joyda",
+            "lead": "Kim to‘ladi, kimning qarzi qoldi, kassaga nima kirdi va nima chiqdi. Daftar ham, jadval ham kerak emas.",
+            "facts": [
+                "Ustozlar maoshi va xarajatlar",
+                "Ota-onalarga to‘lov eslatmasi",
+                "Chop etishga tayyor oylik hisobot",
+                "Faqat tashkilot egasi va u tanlaganlar ko‘radi"
+            ],
+            "demo": {
+                "aria": "Hafizdagi moliyani sinab ko‘ring: o‘quvchilar to‘lovi va kassa, namunaviy summalar bilan",
+                "fee": 25,
+                "money": "{n} $",
+                "group": " ",
+                "month": "Shu oy to‘lovlari",
+                "received": "To‘langan",
+                "left": "Qolgan",
+                "paid": "To‘landi",
+                "unpaid": "To‘lanmagan",
+                "pay": "Olish",
+                "box": "Kassa",
+                "balance": "Qoldiq",
+                "fees": "O‘quvchilar to‘lovi",
+                "support": "Yordam",
+                "wages": "Ustozlar maoshi",
+                "rent": "Ijara",
+                "tap": "«Olish» tugmasini bosing, kassa va ota-onaga boradigan xabarni ko‘ring.",
+                "messageTitle": "Ota-onaga xabar",
+                "message": "{student} uchun to‘lov kelib tushdi: {amount}. Alloh sizdan rozi bo‘lsin."
+            }
+        },
         "exams": {
             "kicker": "Qur’on maktablari uchun imtihon va sertifikatlar",
             "title": "Aqlli imtihonlar. Hofizga munosib sertifikatlar.",
@@ -352,6 +385,7 @@
                 "Statistika va eksport",
                 "Avtomatik eslatmalar",
                 "Yod topshirish navbati",
+                "To‘lov, maosh va xarajatlar",
                 "O‘quvchi va ota-ona ilovasi",
                 "Ko‘p tilli",
                 "Tashkilotingiz uchun alohida maydon"
@@ -382,6 +416,10 @@
                 {
                     "question": "O‘quvchi yod topshirish navbatini qanday oladi?",
                     "answer": "Har bir ustoz Hafizda haftalik vaqtlarini belgilaydi, o‘quvchi esa yod topshirish kunida ilovada ustozlaridan biri bilan navbat oladi; davomiyligi sahifalar soniga qarab hisoblanadi. Ustozga darhol xabar boradi, ikkalasiga ham vaqtidan oldin eslatma keladi, davomat esa baholashda belgilanadi. Navbat olish barcha tariflarda bor va tashkilot sozlamalarida yoqiladi."
+                },
+                {
+                    "question": "Hafizda o‘quvchilar to‘lovi va ustozlar maoshini yuritish mumkinmi?",
+                    "answer": "Ha. Tashkilot oylik yoki mavsumiy to‘lovni belgilaydi, kim to‘laganini va kimning qarzi qolganini ko‘radi, ota-onalarga eslatma boradi. Hafiz ustozlar maoshi, xarajatlar va har bir kassa qoldig‘ini ham yuritadi, oylik hisobot beradi. Moliyani faqat tashkilot egasi va u tanlagan administratorlar ko‘radi, u barcha tariflarga kiradi. Hafiz to‘lovlarni qayd etadi, ammo internet orqali qabul qilmaydi."
                 },
                 {
                     "question": "Mushaf internetsiz ishlaydimi?",

@@ -123,6 +123,10 @@ section[id], #grade { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .nav-links { display: flex; gap: 26px; margin-inline-start: 8px; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color 160ms; }
 .nav-links a:hover { color: var(--ink); }
+/* One line in every language: the first screen needs no link here (the menu has it), a narrow bar drops the messages too */
+.nav-links a { white-space: nowrap; }
+.nav-links a[href$="#grade"] { display: none; }
+@media (max-width: 1365px) { .nav-links { gap: 20px; margin-inline-start: 0; } .nav-links a[href$="#messages"] { display: none; } }
 .nav-end { margin-inline-start: auto; display: flex; align-items: center; gap: 22px; }
 .lang { display: flex; gap: 12px; font-size: 14px; font-weight: 600; }
 .lang a { text-decoration: none; color: var(--muted); }
@@ -336,6 +340,49 @@ html.menu-open { overflow: hidden; }
 .facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .facts li { display: flex; align-items: center; gap: 12px; background: var(--sand); border-radius: 12px; padding: 14px 16px; font-weight: 600; color: var(--ink); }
 .facts li svg { width: 22px; height: 22px; color: var(--gold-ink); flex: none; }
+
+/* The finances: the words beside a green stage with two pieces of the app (the month's fees, the cash box) */
+.finance { padding: var(--section) var(--margin) 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: center; }
+.fin-text { grid-column: 1 / span 4; }
+.finance h2 { font-size: var(--s-l); line-height: 1.3; }
+.fin-lead { margin-top: 14px; max-width: 38ch; color: var(--muted); }
+.fin-facts { margin-top: 28px; }
+.fin-stage { grid-column: 5 / -1; background-color: var(--ink); background-image: var(--girih-gold); background-size: 132px 96px; border-radius: 14px; padding: clamp(18px, 2.6vw, 36px); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); padding-top: calc(var(--cut) * 0.8); }
+.fin-cards { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: start; }
+.fin-card { background: var(--surface); border-radius: 20px; padding: 18px; font-size: 14px; line-height: 1.5; color: var(--text); min-width: 0; }
+.fin-card .is-in { color: #17633a; }
+.fin-card .is-out { color: #b3261e; }
+.fin-card small { display: block; font-size: 13px; color: var(--muted); }
+.fin-card b { font-variant-numeric: tabular-nums; }
+.fin-name { font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.4; color: var(--ink); }
+.fin-totals { margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
+.fin-totals > div:last-child { text-align: end; }
+.fin-totals b { font-size: 21px; }
+.fin-bar { margin-top: 10px; height: 8px; border-radius: 99px; background: #ece7db; overflow: hidden; }
+.fin-bar i { display: block; height: 100%; border-radius: 99px; background: #1f7a4a; transform-origin: right; transition: transform 500ms var(--ease); }
+.fin-students, .fin-lines { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.fin-students li { display: flex; align-items: center; gap: 10px; min-height: 56px; background: #f5f2eb; border-radius: 14px; padding: 6px 12px; }
+.fin-mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: #fbe4e2; }
+.fin-mark.is-in { background: #dcefe3; }
+.fin-mark svg { width: 16px; height: 16px; }
+.fin-who { flex: 1; min-width: 0; }
+.fin-who b { display: block; font-size: 14.5px; line-height: 1.35; color: var(--ink); }
+.fin-students button { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: 14px; cursor: pointer; transition: background-color 160ms, transform 140ms var(--ease); }
+.fin-students button:hover { background: var(--ink-2); }
+.fin-students button:active { transform: scale(0.96); }
+.fin-balance { margin-top: 12px; background: var(--tint); border-radius: 14px; padding: 12px 14px; }
+.fin-balance b { font-size: 28px; line-height: 1.3; color: var(--ink); }
+.fin-lines li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; background: #f5f2eb; border-radius: 14px; padding: 6px 14px; }
+.fin-lines b { font-size: 15px; white-space: nowrap; }
+.fin-note { margin-top: 14px; min-height: 78px; display: grid; align-items: center; }
+.fin-hint { display: flex; align-items: center; gap: 10px; color: var(--on-ink); font-weight: 600; font-size: 15px; }
+.fin-hint svg { width: 20px; height: 20px; color: var(--spine); flex: none; }
+.fin-message { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.6; }
+.fin-message p { flex: 1; min-width: 0; }
+.fin-message p b { display: block; color: var(--ink); }
+.fin-message button { flex: none; min-height: 44px; border: 0; background: none; padding: 0 4px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .fin-message { animation: card-in 380ms var(--ease); } }
+@media (prefers-reduced-motion: reduce) { .fin-bar i { transition: none; } }
 
 /* Exams and certificates: the head, a certificate drawn on paper, the facts beside it */
 .exams { padding: var(--section) var(--margin) 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
@@ -676,6 +723,9 @@ html.menu-open { overflow: hidden; }
   .msg-out { grid-column: 7 / -1; }
   .admin-photo { grid-column: 1 / -1; }
   .admin-side { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  .fin-text, .fin-stage { grid-column: 1 / -1; }
+  .fin-facts { grid-template-columns: 1fr 1fr; }
+  .fin-stage { margin-top: 28px; }
   .exams-cert { grid-column: 1 / -1; }
   .exams-facts { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; margin-top: 16px; }
   .bk-head h2, .bk-lead { grid-column: 1 / -1; }
@@ -761,6 +811,13 @@ html.menu-open { overflow: hidden; }
 
   .admin-photo { aspect-ratio: 4 / 3; margin-top: 32px; }
   .admin-side { display: flex; margin-top: 16px; }
+  .fin-facts { grid-template-columns: 1fr; margin-top: 22px; }
+  .fin-stage { padding: 60px 14px 14px; }
+  /* The parent's message right under the button that sends it, then the box */
+  .fin-stage { display: flex; flex-direction: column; gap: 14px; }
+  .fin-cards { display: contents; }
+  .fin-card + .fin-card { order: 2; }
+  .fin-note { order: 1; margin: 0; min-height: 92px; }
   .exams-cert { margin-top: 32px; padding: 14px; }
   .bk-stage { padding: 60px 16px 20px; }
   .bk-caption { padding-inline-end: 0; font-size: 14px; margin-bottom: 14px; }
@@ -829,6 +886,7 @@ html.menu-open { overflow: hidden; }
 [dir="ltr"] .finale { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
 [dir="ltr"] .arrow svg, [dir="ltr"] .btn .flip { transform: scaleX(-1); }
 [dir="ltr"] .admin-photo img { object-position: top left; }
+[dir="ltr"] .fin-bar i { transform-origin: left; }
 [dir="ltr"] .hero h1, [dir="ltr"] .finale h2 { line-height: 1.12; }
 [dir="ltr"] .hero h1 { grid-column: 1 / span 10; }
 .mushaf .mp-body, .word-menu .wm-glyph { direction: rtl; }

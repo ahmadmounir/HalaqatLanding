@@ -5,8 +5,8 @@
     "seo": {
         "siteName": "Hafiz",
         "title": "Hafiz — Quran school and halaqa management platform",
-        "description": "Quran school and halaqa software in Arabic, English, Turkish, Russian and Uzbek: grade recitations on the Mushaf, book recitation times. Free up to 20 students.",
-        "appDescription": "Hafiz is a cloud platform for Quran memorization (hifz) circles and schools, in Arabic, English, Turkish, Russian and Uzbek: teachers grade each recitation with a tap on the word in the Mushaf page, administrators follow every halaqa and student, parents see their child's memorization and revision, and reminders go out automatically.",
+        "description": "Quran school and halaqa software in Arabic, English, Turkish, Russian and Uzbek: grade recitations on the Mushaf, book times, track fees. Free up to 20 students.",
+        "appDescription": "Hafiz is a cloud platform for Quran memorization (hifz) circles and schools, in Arabic, English, Turkish, Russian and Uzbek: teachers grade each recitation with a tap on the word in the Mushaf page, administrators follow every halaqa and student, parents see their child's memorization and revision, reminders go out automatically, and student fees, teacher wages and expenses are kept in one place.",
         "shareTitle": "Hafiz — every recitation, every student, in one place",
         "shareDescription": "Quran school and halaqa management: recitations, grading on the Mushaf, statistics and automatic reminders. Free for up to 20 students.",
         "imageAlt": "Hafiz: a Quran school's dashboard and a reminder sent to a student",
@@ -23,6 +23,7 @@
             "messages": "Messages",
             "staff": "Admins & teachers",
             "booking": "Booking",
+            "finance": "Finance",
             "apps": "Students & parents",
             "pricing": "Pricing",
             "login": "Log in",
@@ -235,6 +236,38 @@
                 "A private space for each organization"
             ]
         },
+        "finance": {
+            "kicker": "Student fees and teacher wages for Quran schools",
+            "title": "Your school’s money in one place",
+            "lead": "Who has paid, who still owes, what came in and what went out. No notebooks, no spreadsheets.",
+            "facts": [
+                "Teacher wages and expenses",
+                "Fee reminders to parents",
+                "A monthly report, ready to print",
+                "Only for the owner and who they choose"
+            ],
+            "demo": {
+                "aria": "Try the finances in Hafiz: student fees and the cash box, with sample amounts",
+                "fee": 25,
+                "money": "${n}",
+                "group": ",",
+                "month": "This month’s fees",
+                "received": "Received",
+                "left": "Left to pay",
+                "paid": "Paid",
+                "unpaid": "Not paid",
+                "pay": "Pay",
+                "box": "Cash box",
+                "balance": "Balance",
+                "fees": "Student fees",
+                "support": "Support",
+                "wages": "Teacher wages",
+                "rent": "Rent",
+                "tap": "Press “Pay” and watch the cash box and the parent’s message.",
+                "messageTitle": "Message to the parent",
+                "message": "We have received the fee payment for {student}: {amount}. May Allah reward you."
+            }
+        },
         "exams": {
             "kicker": "Exams and certificates for Quran schools",
             "title": "Smart exams. Certificates worthy of a hafiz.",
@@ -352,6 +385,7 @@
                 "Statistics and export",
                 "Automatic reminders",
                 "Recitation booking",
+                "Fees, wages and expenses",
                 "Student and parent app",
                 "Multi-language",
                 "A private space for your organization"
@@ -382,6 +416,10 @@
                 {
                     "question": "How do students book a recitation time?",
                     "answer": "Each teacher sets weekly hours in Hafiz, and on the recitation day the student books a time in the app with one of their teachers; its length comes from the number of pages. The teacher is told at once, both are reminded before it starts, and attendance is recorded when the recitation is graded. Booking is in every plan and is switched on in the organization's settings."
+                },
+                {
+                    "question": "Does Hafiz manage student fees and teacher wages?",
+                    "answer": "Yes. The organization sets a monthly or seasonal fee, sees who has paid and who still owes, and parents get reminders. Hafiz also records teacher wages, expenses and the balance of each cash box, with a monthly report. Only the organization’s owner and the admins they choose see the finances, and they are part of every plan. Hafiz records payments; it does not collect them online."
                 },
                 {
                     "question": "Does the Mushaf work offline?",
