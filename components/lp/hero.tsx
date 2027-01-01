@@ -12,9 +12,10 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useLanguage } from "@/lib/i18n";
-import { signupUrl } from "@/lib/site";
+import { signupUrl, type Language } from "@/lib/site";
 import { fill } from "@/lib/fill";
-import { PAGE_582 } from "@/lib/mushaf-page-582";
+import { PAGE_582, type MushafPage } from "@/lib/mushaf-page-582";
+import { PAGE_581_TR } from "@/lib/mushaf-page-581-tr";
 import { ArrowForward, Person, Tap } from "@/components/lp/icons";
 import { Kicker } from "@/components/lp/kicker";
 
@@ -29,20 +30,41 @@ const START: [number, Mark][] = [[9, "r"], [40, "m"]];
 const NABA_FRAME = String.fromCodePoint(0xfba5);
 
 /*
- * The page first shows a picture of itself (public/lp/mushaf-582-*: the live page below, captured with the START
+ * The page in the two mushafs of the app that recitations are graded in: the Madinah print and the Turkish text. The
+ * same words in the same order, so a mark stays on its word when the visitor switches.
+ *
+ * The page first shows a picture of itself (public/lp/mushaf-582-*, mushaf-tr-581-*: the live page below, captured with the START
  * marks), and the live page replaces it once the visitor reaches for it: a click or tap, the mouse over it, or the
- * keyboard. The three page fonts (320 KB, public/fonts/qcf, the Complex's files unmodified) are then no longer part
- * of the first load: on phones they cost most of the speed score (SEO audit 2026-11-15: mobile 50-59, LCP 5.7-6.5 s).
- * They are fetched quietly once the page has loaded, so the switch is quick.
+ * keyboard. The page fonts (320 KB for Madinah, 280 KB for the Turkish one) are then no longer part of the first load:
+ * on phones they cost most of the speed score (SEO audit 2026-11-15: mobile 50-59, LCP 5.7-6.5 s). They are fetched
+ * quietly once the page has loaded, so the switch is quick.
  */
-const QCF_FAMILIES = ["qcf-p582", "qcf-p1", "qcf-surah"];
-let qcfFonts: Promise<unknown> | null = null;
-function loadQcfFonts(): Promise<unknown> {
-  qcfFonts ??= Promise.all(QCF_FAMILIES.map((family) => document.fonts.load(`20px "${family}"`))).catch((error) => {
-    qcfFonts = null; // offline or blocked: try again on the next reach
-    throw error;
-  });
-  return qcfFonts;
+type MushafKind = "madinah" | "turkish";
+const MUSHAFS: Record<MushafKind, { page: MushafPage; fonts: string[]; picture: string }> = {
+  madinah: { page: PAGE_582, fonts: ["qcf-p582", "qcf-p1", "qcf-surah"], picture: "mushaf-582" },
+  turkish: { page: PAGE_581_TR, fonts: ["hafiz-naskh", "qcf-surah"], picture: "mushaf-tr-581" },
+};
+// Turkish, Russian and Uzbek readers know the Turkish text, and the Madinah script puts them off (the owner, 2027-01-02).
+// The first of the two is the one shown until the visitor picks.
+const MUSHAF_ORDER: Record<Language, MushafKind[]> = {
+  ar: ["madinah", "turkish"],
+  en: ["madinah", "turkish"],
+  tr: ["turkish", "madinah"],
+  ru: ["turkish", "madinah"],
+  uz: ["turkish", "madinah"],
+};
+
+const pageFonts = new Map<MushafKind, Promise<unknown>>();
+function loadPageFonts(kind: MushafKind): Promise<unknown> {
+  let fonts = pageFonts.get(kind);
+  if (!fonts) {
+    fonts = Promise.all(MUSHAFS[kind].fonts.map((family) => document.fonts.load(`20px "${family}"`))).catch((error) => {
+      pageFonts.delete(kind); // offline or blocked: try again on the next reach
+      throw error;
+    });
+    pageFonts.set(kind, fonts);
+  }
+  return fonts;
 }
 
 export function Hero() {
@@ -84,31 +106,47 @@ export function Hero() {
 
 /** A real page of the print where the visitor grades words exactly like a teacher in the app. */
 function MushafDemo() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const h = t.lp.hero;
+  const [picked, setPicked] = useState<MushafKind | null>(null);
+  const order = MUSHAF_ORDER[language];
+  const kind = picked ?? order[0];
+  const { page, picture } = MUSHAFS[kind];
   const [marks, setMarks] = useState<Map<number, Mark>>(() => new Map(START));
   const [open, setOpen] = useState(-1);
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
   const [bump, setBump] = useState(0);
-  const [live, setLive] = useState(false);
+  // The mushafs whose fonts are in, and whether the visitor has reached for the page
+  const [ready, setReady] = useState<MushafKind[]>([]);
+  const [awake, setAwake] = useState(false);
+  const live = awake && ready.includes(kind);
   const cardRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   // Where the visitor tapped the picture (0–1 of its box), to open that word once the live page is in
   const tapAt = useRef<{ x: number; y: number } | null>(null);
   const focusFirst = useRef(false);
-  const waking = useRef(false);
 
-  const wake = useCallback(() => {
-    if (waking.current) return;
-    waking.current = true;
-    loadQcfFonts().then(
-      () => setLive(true),
-      () => {
-        waking.current = false;
-      },
+  const wake = useCallback(() => setAwake(true), []);
+  const fetchFonts = useCallback((of: MushafKind) => {
+    loadPageFonts(of).then(
+      () => setReady((prev) => (prev.includes(of) ? prev : [...prev, of])),
+      () => {},
     );
   }, []);
+  useEffect(() => {
+    if (awake) fetchFonts(kind);
+  }, [awake, kind, fetchFonts]);
+
+  // Another mushaf: its picture shows until its fonts are in. The marks stay, on the same words.
+  const pick = (next: MushafKind) => {
+    setOpen(-1);
+    tapAt.current = null;
+    focusFirst.current = false;
+    setPicked(next);
+    wake();
+    fetchFonts(next); // again after a failed load (offline)
+  };
 
   // Fetch the page fonts a little after the page has loaded, when the browser is idle (never on a data-saving
   // connection): on a slow phone they must not take bandwidth from the picture, the text fonts or the scripts.
@@ -120,7 +158,7 @@ function MushafDemo() {
     const idle = () => {
       timer = window.setTimeout(() => {
         const later = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
-        later(() => !cancelled && loadQcfFonts().catch(() => {}), { timeout: 4000 });
+        later(() => !cancelled && fetchFonts(kind), { timeout: 4000 });
       }, 3000);
     };
     if (document.readyState === "complete") idle();
@@ -130,7 +168,7 @@ function MushafDemo() {
       window.clearTimeout(timer);
       window.removeEventListener("load", idle);
     };
-  }, []);
+  }, [kind, fetchFonts]);
 
   // The live page is in: open the word that was tapped on the picture, or take the keyboard to the first word
   useEffect(() => {
@@ -154,9 +192,12 @@ function MushafDemo() {
   const wakeProps = {
     onPointerEnter: (e: ReactPointerEvent<HTMLElement>) => {
       if (e.pointerType === "mouse") wake();
-      else loadQcfFonts().catch(() => {});
+      fetchFonts(kind);
     },
-    onClick: wake,
+    onClick: () => {
+      wake();
+      fetchFonts(kind);
+    },
     onFocus: (e: ReactFocusEvent<HTMLElement>) => {
       if (byKeyboard(e)) wake();
     },
@@ -174,10 +215,10 @@ function MushafDemo() {
   // Words get a running index (end-of-ayah markers are not words)
   const lines = useMemo(() => {
     let i = 0;
-    return PAGE_582.lines.map((line) =>
-      line.t === "w" ? { ...line, words: line.w.map((w) => ({ g: w[0], ayah: w[1], end: !!w[2], text: w[3], i: w[2] ? -1 : i++ })) } : line,
+    return page.lines.map((line) =>
+      line.t === "w" ? { ...line, words: line.w.map((w) => ({ g: w[0], ayah: w[1], end: !!w[2], text: w[3] ?? w[0], i: w[2] ? -1 : i++ })) } : line,
     );
-  }, []);
+  }, [page]);
   const words = useMemo(() => lines.flatMap((l) => ("words" in l ? l.words.filter((w) => !w.end) : [])), [lines]);
 
   const counts = { r: 0, m: 0, x: 0 };
@@ -248,11 +289,18 @@ function MushafDemo() {
 
   return (
     <>
-      <div className="mushaf" data-ui data-nosnippet ref={cardRef} aria-label={h.pageAria} {...wakeProps}>
+      <div className="mushaf-pick" role="group" aria-label={h.mushafAria} data-ui data-nosnippet>
+        {order.map((k) => (
+          <button key={k} type="button" aria-pressed={k === kind} onClick={() => pick(k)}>
+            {h.mushafs[k]}
+          </button>
+        ))}
+      </div>
+      <div className={`mushaf is-${kind}`} data-ui data-nosnippet ref={cardRef} aria-label={fill(h.pageAria, { n: page.page })} {...wakeProps}>
         <div className="mp-head">
           <b>{h.surah}</b>
           <span className={`live${low ? " low" : ""}`}>{fill(h.score, { n: score })}</span>
-          <span>{h.page}</span>
+          <span>{fill(h.page, { n: page.page })}</span>
         </div>
         {!live ? (
           <div
@@ -271,14 +319,14 @@ function MushafDemo() {
               }
             }}
           >
-            {/* The same page with the same two marks, until the live one is in (see loadQcfFonts) */}
-            <picture>
+            {/* The same page with the same two marks, until the live one is in (see loadPageFonts) */}
+            <picture key={kind}>
               <source
                 type="image/avif"
-                srcSet="/lp/mushaf-582-700.avif 700w, /lp/mushaf-582-900.avif 900w, /lp/mushaf-582-1182.avif 1182w"
+                srcSet={`/lp/${picture}-700.avif 700w, /lp/${picture}-900.avif 900w, /lp/${picture}-1182.avif 1182w`}
                 sizes="(max-width: 760px) 86vw, 400px"
               />
-              <img src="/lp/mushaf-582-790.webp" width={1182} height={1893} alt={h.pageAlt} fetchPriority="high" />
+              <img src={`/lp/${picture}-790.webp`} width={1182} height={1893} alt={h.pageAlt[kind]} fetchPriority="high" />
             </picture>
           </div>
         ) : (
@@ -309,7 +357,7 @@ function MushafDemo() {
             if (line.t === "b")
               return (
                 <div className="mp-basmala" key={li} aria-label="بسم الله الرحمن الرحيم">
-                  {[...line.g].map((g, gi) => <span key={gi}>{g}</span>)}
+                  {kind === "turkish" ? line.g : [...line.g].map((g, gi) => <span key={gi}>{g}</span>)}
                 </div>
               );
             return (
@@ -317,7 +365,7 @@ function MushafDemo() {
                 {"words" in line &&
                   line.words.map((w, wi) =>
                     w.end ? (
-                      <span key={wi} className="mp-end" role="img" aria-label={fill(h.ayah, { n: w.ayah })}>{w.g}</span>
+                      <span key={wi} className="mp-end" role="img" aria-label={fill(h.ayah, { n: w.ayah })}>{kind === "turkish" ? `\u06DD${w.g}` : w.g}</span>
                     ) : (
                       <span
                         key={wi}
@@ -336,7 +384,7 @@ function MushafDemo() {
           })}
         </div>
         )}
-        <div className="mp-folio ltr">582</div>
+        <div className="mp-folio ltr">{page.page}</div>
         <div
           className="word-menu"
           ref={menuRef}

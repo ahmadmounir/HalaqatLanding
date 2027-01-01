@@ -51,9 +51,17 @@
             "reset": "Baştan başla",
             "score": "Puan {n}",
             "surah": "Nebe Suresi",
-            "page": "Sayfa 582",
-            "pageAria": "Mushaf sayfa 582, Nebe Suresi",
-            "pageAlt": "Medine Mushafı'nın 582. sayfası: Nebe Suresi 1–30. ayetler ve iki kelimede öğretmen değerlendirmesi: «kellâ» üzerinde hatırlatma, «el-mu'sırât» üzerinde küçük hata.",
+            "page": "Sayfa {n}",
+            "pageAria": "Mushaf sayfa {n}, Nebe Suresi",
+            "pageAlt": {
+                "madinah": "Medine Mushafı'nın 582. sayfası: Nebe Suresi 1–30. ayetler ve iki kelimede öğretmen değerlendirmesi: «kellâ» üzerinde hatırlatma, «el-mu'sırât» üzerinde küçük hata.",
+                "turkish": "Türk Mushafı'nın 581. sayfası: Nebe Suresi 1–30. ayetler ve iki kelimede öğretmen değerlendirmesi: «kellâ» üzerinde hatırlatma, «el-mu'sırât» üzerinde küçük hata."
+            },
+            "mushafAria": "Mushaf türü",
+            "mushafs": {
+                "madinah": "Medine Mushafı",
+                "turkish": "Türk Mushafı"
+            },
             "marks": {
                 "r": "Hatırlatma",
                 "m": "Küçük hata",
@@ -423,7 +431,7 @@
                 },
                 {
                     "question": "Mushaf internetsiz çalışır mı?",
-                    "answer": "Evet. Hafız'daki Mushaf, Kral Fahd Kompleksi hattıyla Medine Mushafı'dır (1421 H baskısı); fihristten bir kez indirildikten sonra internetsiz çalışır. İçinde sekiz kâriden dinleme de vardır."
+                    "answer": "Evet. Hafız'da Türkiye'de alışılan hatla Türk Mushafı ve Kral Fahd Kompleksi hattıyla Medine Mushafı vardır; her kullanıcı kendi mushafını seçer. Fihristten bir kez indirildikten sonra internetsiz çalışır. İçinde sekiz kâriden dinleme de vardır."
                 },
                 {
                     "question": "Verilerimiz başkalarından ayrı mı?",

@@ -51,9 +51,17 @@
             "reset": "Qaytadan",
             "score": "Baho {n}",
             "surah": "Naba surasi",
-            "page": "582-sahifa",
-            "pageAria": "Mushaf, 582-sahifa, Naba surasi",
-            "pageAlt": "Madina Mushafining 582-sahifasi: Naba surasi, 1–30-oyatlar, ikki so‘zda ustoz belgilari bilan: «kallā» so‘zida eslatma va «al-muʿṣirāt» so‘zida kichik xato.",
+            "page": "{n}-sahifa",
+            "pageAria": "Mushaf, {n}-sahifa, Naba surasi",
+            "pageAlt": {
+                "madinah": "Madina Mushafining 582-sahifasi: Naba surasi, 1–30-oyatlar, ikki so‘zda ustoz belgilari bilan: «kallā» so‘zida eslatma va «al-muʿṣirāt» so‘zida kichik xato.",
+                "turkish": "Turk Mushafining 581-sahifasi: Naba surasi, 1–30-oyatlar, ikki so‘zda ustoz belgilari bilan: «kallā» so‘zida eslatma va «al-muʿṣirāt» so‘zida kichik xato."
+            },
+            "mushafAria": "Mushaf turi",
+            "mushafs": {
+                "madinah": "Madina Mushafi",
+                "turkish": "Turk Mushafi"
+            },
             "marks": {
                 "r": "Eslatma",
                 "m": "Kichik xato",
@@ -423,7 +431,7 @@
                 },
                 {
                     "question": "Mushaf internetsiz ishlaydimi?",
-                    "answer": "Ha. Hafizdagi Mushaf — Malik Fahd majmuasi xatidagi Madina Mushafi (hijriy 1421-yil nashri); mundarijadan yuklab olingach, internetsiz ishlaydi. Unda sakkiz qorining qiroatini ham tinglashingiz mumkin."
+                    "answer": "Ha. Hafizda Turkiyada odatiy bo‘lgan xatdagi Turk Mushafi va Malik Fahd majmuasi xatidagi Madina Mushafi bor; har bir foydalanuvchi o‘zinikini tanlaydi. Mundarijadan yuklab olingach, internetsiz ishlaydi. Unda sakkiz qorining qiroatini ham tinglashingiz mumkin."
                 },
                 {
                     "question": "Ma’lumotlarimiz boshqalardan alohida saqlanadimi?",

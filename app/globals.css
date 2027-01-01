@@ -9,6 +9,8 @@
 @font-face { font-family: "qcf-p582"; src: url("/fonts/qcf/p582.woff2") format("woff2"); font-display: block; }
 @font-face { font-family: "qcf-p1"; src: url("/fonts/qcf/p1.woff2") format("woff2"); font-display: block; }
 @font-face { font-family: "qcf-surah"; src: url("/fonts/qcf/surah-header.woff2") format("woff2"); font-display: block; }
+/* The Turkish mushaf's font, the app's own file: Hafiz Naskh, a renamed Scheherazade New (OFL, public/fonts/naskh/OFL.txt) */
+@font-face { font-family: "hafiz-naskh"; src: url("/fonts/naskh/HafizNaskh.woff2") format("woff2"); font-display: block; }
 
 :root {
   /* The bundled font families (Fontsource, imported in app/[lang]/layout.tsx) */
@@ -224,6 +226,13 @@ html.menu-open { overflow: hidden; }
 .stage-caption { display: none; width: 100%; color: var(--on-ink); font-size: 14px; align-items: center; gap: 10px; }
 .stage-caption svg { width: 20px; height: 20px; color: var(--spine); flex: none; }
 
+/* Which mushaf the page is shown in */
+.mushaf-pick { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.mushaf-pick button { min-height: 44px; padding: 0 20px; border: 1px solid rgb(243 236 220 / 0.35); border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: 14px; white-space: nowrap; cursor: pointer; transition: background-color 180ms var(--ease), color 180ms; }
+.mushaf-pick button:hover { background: var(--ink-2); }
+.mushaf-pick button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.mushaf-pick button:focus-visible { outline: 3px solid var(--spine); outline-offset: 2px; }
+
 /* The mushaf page, drawn like the app (lines = card width / 16) */
 .mushaf { position: relative; width: min(100%, 460px); flex: none; aspect-ratio: 3 / 5; container-type: inline-size; background: var(--paper); border-radius: 10px; padding: 5% 4% 4%; display: flex; flex-direction: column; font-family: var(--text-face); user-select: none; -webkit-user-select: none; }
 .mp-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: #7a6a45; padding: 0 1% 2%; }
@@ -244,6 +253,12 @@ html.menu-open { overflow: hidden; }
 .mp-end { display: inline-block; }
 .mp-still { position: relative; cursor: pointer; border-radius: 6px; }
 .mp-still picture, .mp-still img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* The Turkish mushaf: real words in Hafiz Naskh; its widest line on this page is 18.215em (the app's page file) */
+.is-turkish .mp-line, .is-turkish .mp-basmala { font-family: "hafiz-naskh"; font-size: calc(100cqw / 18.4); line-height: 1.8; }
+/* Its picture is 3% wider than the page: the small pause signs at a line's end stand a little outside it */
+.is-turkish .mp-still img { inset-inline: -1.5%; width: 103%; max-width: none; }
+.is-turkish .mp-end { color: #8a6d2f; }
+.is-turkish .wm-glyph { font-family: "hafiz-naskh"; }
 .mp-still:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 4px; }
 .mp-folio { text-align: center; font-size: 13px; color: #7a6a45; padding-top: 2%; }
 

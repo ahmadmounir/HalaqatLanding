@@ -39,7 +39,7 @@ const HALAQA = 'Fecr Halkası';
 const ADVISOR_NAME = 'Muhammed Salim Hoca';
 let ROLE = 'Student';
 
-const settings = {enableSmartMushaf: true, allowTeachersManageStudents: true, allowStudentsViewGroupMembers: true, enableStudentSubscriptions: true};
+const settings = {enableSmartMushaf: true, allowTeachersManageStudents: true, allowStudentsViewGroupMembers: true, enableStudentSubscriptions: true, pageNumbering: 'turkish'};
 const studentProfile = {
   userId: STUDENT_ID, role: 'Student', firstName: 'Yusuf', lastName: 'Ahmed', email: 'yusuf@example.com', emailVerified: true,
   phone: '+905000000001', gender: 'Male', hasTelegram: true, notificationChannels: ['telegram', 'webpush'], advisorId: 'tch-mohammad',

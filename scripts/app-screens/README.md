@@ -24,8 +24,10 @@ Russian and Uzbek people carry family names, as a school there would (`surnames`
 -а / -a). Uzbek is Latin script with ‘ (U+2018) and ’ (U+2019), never Cyrillic. Phones: +7 900 000 xxxx (RU flag) and
 +998 90 000 xxxx (UZ flag).
 
-The Quran text stays Arabic in every language. `mushaf-582-*` (the hero's Quran page) is not an app screen and has
-one version for all languages.
+The Quran text stays Arabic in every language, but the Turkish, Russian and Uzbek screens show it in the **Turkish mushaf**
+(`pageNumbering: 'turkish'` in the fake APIs), like the hero does for these visitors. The hero's two pages are not app
+screens and serve every language: `mushaf-582-*` (Madinah) and `mushaf-tr-581-*` (Turkish). The second is `.mp-body` of
+`/tr` at 1440 px wide and DPR 3, after a click on the page, with 1.5% more on each side (`.is-turkish .mp-still img`).
 
 ## The fake APIs (read-only, port 5397)
 

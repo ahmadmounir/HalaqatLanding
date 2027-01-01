@@ -69,7 +69,9 @@ const RES = Object.fromEntries(AUTO_LANGS.map((l) => [l, resx(l)]));
 const TENANT = T('مدرسة النور');
 const SEASON = T('الفصل الأول 2026');
 let ROLE = 'Admin';
-const settings = {enableSmartMushaf: true, allowTeachersManageStudents: true, allowStudentsViewGroupMembers: true, enableStudentSubscriptions: false};
+// Turkish, Russian and Uzbek screens show the Turkish mushaf, like the landing's hero
+const settings = {enableSmartMushaf: true, allowTeachersManageStudents: true, allowStudentsViewGroupMembers: true, enableStudentSubscriptions: false,
+  ...(['tr', 'ru', 'uz'].includes(LANG) && {pageNumbering: 'turkish'})};
 const PROFILES = {
   Admin: {userId: 'adm-abdullah', role: 'Admin', firstName: T('عبد الله'), lastName: LN('حسن', 'Male'), email: 'admin@example.com', emailVerified: true,
     phone: `${PHONE}0010`, gender: 'Male', hasTelegram: true, notificationChannels: ['telegram', 'webpush'], advisorId: null,

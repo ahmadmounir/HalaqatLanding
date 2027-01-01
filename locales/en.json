@@ -51,9 +51,17 @@
             "reset": "Start over",
             "score": "Score {n}",
             "surah": "Surah An-Naba",
-            "page": "Page 582",
-            "pageAria": "Mushaf page 582, Surah An-Naba",
-            "pageAlt": "Page 582 of the Madinah Mushaf: Surah An-Naba, verses 1 to 30, with a teacher's marks on two words: a reminder on «kallā» and a minor mistake on «al-muʿṣirāt».",
+            "page": "Page {n}",
+            "pageAria": "Mushaf page {n}, Surah An-Naba",
+            "pageAlt": {
+                "madinah": "Page 582 of the Madinah Mushaf: Surah An-Naba, verses 1 to 30, with a teacher's marks on two words: a reminder on «kallā» and a minor mistake on «al-muʿṣirāt».",
+                "turkish": "Page 581 of the Turkish Mushaf: Surah An-Naba, verses 1 to 30, with a teacher's marks on two words: a reminder on «kallā» and a minor mistake on «al-muʿṣirāt»."
+            },
+            "mushafAria": "Mushaf type",
+            "mushafs": {
+                "madinah": "Madinah Mushaf",
+                "turkish": "Turkish Mushaf"
+            },
             "marks": {
                 "r": "Reminder",
                 "m": "Minor mistake",
@@ -423,7 +431,7 @@
                 },
                 {
                     "question": "Does the Mushaf work offline?",
-                    "answer": "Yes. The Mushaf in Hafiz is the Madinah Mushaf (1421 AH print) in the King Fahd Complex script; once downloaded from the index, it works without internet. You can also listen to eight reciters in it."
+                    "answer": "Yes. Hafiz has the Madinah Mushaf in the King Fahd Complex script and the Turkish Mushaf in the script readers in Turkey know, and each user picks their own. Once downloaded from the index, it works without internet. You can also listen to eight reciters in it."
                 },
                 {
                     "question": "Is our data kept apart from others?",
